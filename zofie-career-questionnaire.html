@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="description" content="A friendly questionnaire to help Zofie discover her interests and how they could come together in the future.">
+<meta name="color-scheme" content="light">
+<title>Zofie's Questionnaire for Career</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --ink:#1f2a44; --muted:#4f5b78; --bg:#f4f7ff; --card:#ffffff;
+  --blue:#315fcb; --blue2:#e6eeff; --pink:#ff6fa5; --green:#187d50;
+  --purple:#7255d9; --purple2:#efeaff; --line:#d9e1f2; --control:#8491af;
+  --shadow:0 6px 22px rgba(31,42,68,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{line-height:1.25;letter-spacing:-.015em}
+h1{font-size:clamp(2rem,5vw,3.25rem);margin-bottom:14px}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);margin-bottom:8px}
+h3{font-size:1.15rem;margin-bottom:8px}
+p{margin-bottom:14px}
+:focus{outline:none}
+:focus-visible{outline:3px solid #1f2a44!important;outline-offset:3px;box-shadow:0 0 0 6px #ffd978!important}
+.sr-only,.question legend.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap;border:0!important}
+.topbar{background:#fff;border-bottom:1px solid var(--line)}
+.topbar-inner,.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#4f7df3,#8b6cf7);display:grid;place-items:center;flex:none;color:#fff}
+.brand-title{font-weight:800;font-size:17px;line-height:1.15}
+.brand-sub{font-size:13px;color:var(--muted);font-weight:600}
+.save-status{font-size:13px;color:var(--muted);font-weight:600;text-align:right}
+main{padding-top:24px;padding-bottom:30px;min-height:70vh}
+.btn{border:2px solid var(--control);background:#fff;color:var(--ink);border-radius:12px;padding:10px 18px;min-height:46px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover:not(:disabled){border-color:var(--blue);background:var(--blue2)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover:not(:disabled){background:#254da9;border-color:#254da9}
+.btn.lg{padding:13px 24px;font-size:18px}
+.btn.small{padding:6px 12px;min-height:40px;font-size:14px}
+.btn.danger{background:#b8324e;border-color:#b8324e;color:#fff}
+.btn.danger:hover{background:#98263f!important;border-color:#98263f!important}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero{background:linear-gradient(135deg,#e8efff 0%,#f0eaff 58%,#ffedf5 100%);border:1px solid var(--line);border-radius:24px;padding:36px;display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:center;overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#294eaa;font-size:14px;font-weight:800;border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.hero p{font-size:18px}
+.hero svg{width:100%;height:auto;display:block}
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);min-width:0}
+.info-icon{font-size:30px;line-height:1.2;margin-bottom:10px;display:block}
+.card p:last-child{margin-bottom:0}
+.muted{color:var(--muted)}
+.small-text{font-size:14px}
+.note{background:#fff8e8;border:1px solid #efd9a8;border-radius:14px;padding:14px 18px;color:#57421b;margin:18px 0}
+.intro-bottom{text-align:center;padding:12px 0 8px}
+.intro-bottom .actions{justify-content:center;margin-bottom:14px}
+.mix{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px;font-size:14px;font-weight:700}
+.progress-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:22px}
+.progress-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700;margin-bottom:9px}
+.progress{height:10px;background:#e6ebf6;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#315fcb,#7255d9);border-radius:999px;transition:width .2s}
+.steps{display:flex;gap:6px;margin-top:10px}
+.steps span{height:5px;flex:1;border-radius:9px;background:#e6ebf6}
+.steps .done{background:#8fa9eb}
+.steps .current{background:#7255d9}
+.section-heading{margin-bottom:20px}
+.section-heading p{color:var(--muted);margin:0}
+.question{position:relative;margin-bottom:18px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);min-width:0}
+.question{margin-left:0;margin-right:0}
+.q-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.q-num{font-size:13px;font-weight:800;color:#294eaa;background:var(--blue2);padding:3px 10px;border-radius:999px}
+.q-hint{font-size:14px;color:var(--muted)}
+.question fieldset,.subfield{border:0;padding:0;margin:0;min-width:0}
+.question legend{float:left;width:100%;font-size:1.18rem;font-weight:800;line-height:1.4;padding:0;margin-bottom:16px}
+.question legend+.q-body,.question label.answer-label{clear:both}
+.q-body{clear:both}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice{position:relative;display:flex;align-items:center;gap:11px;padding:12px 14px;border:2px solid #d5ddef;border-radius:14px;background:#fff;cursor:pointer;min-height:58px;line-height:1.35;font-size:16px}
+.choice:hover{border-color:#7193e5;background:#f8faff}
+.choice input,.emoji-option input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.choice:has(input:checked){border-color:var(--blue);background:#edf3ff;font-weight:650}
+.choice:has(input:focus-visible),.emoji-option:has(input:focus-visible){outline:3px solid #1f2a44;outline-offset:2px;box-shadow:0 0 0 5px #ffd978}
+.choice-emoji{font-size:23px;flex:none;width:30px;text-align:center}
+.choice-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.check{width:21px;height:21px;border:2px solid var(--control);border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;color:transparent;background:#fff}
+.multi .check{border-radius:5px}
+.choice:has(input:checked) .check{background:var(--blue);border-color:var(--blue);color:#fff}
+.selection-count{font-size:14px;color:var(--muted);margin-top:12px;margin-bottom:0}
+.subfield+.subfield{margin-top:18px;padding-top:18px;border-top:1px solid #e6ebf6}
+.subfield legend{font-weight:650;padding:0;margin-bottom:10px;width:100%;float:left}
+.subbody{clear:both}
+.emoji-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.emoji-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 3px;border:2px solid #d5ddef;border-radius:13px;cursor:pointer;text-align:center;min-width:0}
+.emoji-option:hover{background:#f8faff;border-color:#7193e5}
+.emoji-option .face{font-size:27px;line-height:1.2}
+.emoji-option .face-label{font-size:13px;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+.emoji-option:has(input:checked){background:#edf3ff;border-color:var(--blue);font-weight:800}
+.emoji-option:has(input:checked)::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.either{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.either .choice{height:100%}
+.or{color:var(--muted);font-size:14px;font-weight:700}
+.slider-ends{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-weight:650;font-size:15px;margin-bottom:8px}
+.slider-ends span:last-child{text-align:right}
+input[type=range]{width:100%;height:38px;margin:0;accent-color:var(--blue);cursor:pointer}
+.slider-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.slider-state{font-size:14px;color:var(--muted)}
+.ticks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:2px}
+.tick{border:1px solid var(--control);background:#fff;color:var(--ink);border-radius:9px;min-height:36px;padding:4px 2px;font-size:13px;line-height:1.2}
+.tick[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+textarea{display:block;width:100%;min-height:120px;resize:vertical;border:2px solid var(--control);border-radius:13px;padding:12px 14px;color:var(--ink);background:#fff;line-height:1.5}
+textarea::placeholder{color:#626d85;opacity:1}
+.char-count{font-size:13px;color:var(--muted);text-align:right;margin-top:5px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.warning{background:#fff4dc;border:2px solid #d9a441;border-radius:14px;padding:16px;margin-top:18px;color:#513c12}
+.warning p{margin-bottom:10px}
+.question.missing{border-color:#b76b00;box-shadow:0 0 0 2px #f5d69c}
+.summary-hero{background:linear-gradient(135deg,#e8efff,#f0eaff 60%,#ffedf5);border:1px solid var(--line);border-radius:24px;padding:30px;margin-bottom:20px}
+.summary-hero h1{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+.summary-hero p:last-child{margin-bottom:0}
+.top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.theme-card{padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--tint);min-width:0}
+.rank{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px}
+.theme-emoji{font-size:36px;line-height:1.2;margin-bottom:8px}
+.theme-card p{font-size:15px;margin:0}
+.summary-section{margin-bottom:20px}
+.chart-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center}
+.radar{width:100%;height:auto;display:block}
+.bars{display:grid;gap:11px}
+.bar-label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:650;margin-bottom:3px}
+.bar-svg{display:block;width:100%;height:10px}
+.combo{display:flex;gap:14px;padding:16px;border-radius:14px;background:#f6f4ff;margin-top:12px}
+.combo-icon{font-size:25px;flex:none;line-height:1.3}
+.combo h3{font-size:15px;color:#513ba9;margin-bottom:4px}
+.combo p{margin:0}
+.activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.activity{border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.activity p{font-size:15px;margin:0}
+.activity .from{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin-bottom:6px}
+.mixed{margin-top:14px;background:#eaf7ef;border-radius:14px;padding:16px}
+.mixed p{margin:0}
+.quote{margin:12px 0 0;padding:14px 16px;border-left:4px solid #8b6cf7;background:#f7f8fd;border-radius:0 12px 12px 0;overflow-wrap:anywhere}
+.quote .prompt{font-size:14px;color:var(--muted);margin-bottom:4px}
+.quote blockquote{margin:0 0 6px;font-weight:650;white-space:pre-wrap}
+.quote p:last-child{margin:0}
+.closing{text-align:center;background:linear-gradient(135deg,#fff0f6,#f0eaff);border-color:#e8dcf6;padding:30px}
+.closing .big{font-size:42px;margin-bottom:8px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;color:#294eaa}
+details p{margin-top:10px}
+footer{padding-bottom:28px;color:var(--muted);font-size:14px}
+.footer-inner{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer p{margin:0}
+dialog{border:1px solid var(--line);border-radius:20px;padding:26px;max-width:min(440px,calc(100% - 32px));color:var(--ink);box-shadow:0 20px 60px rgba(31,42,68,.25)}
+dialog::backdrop{background:rgba(31,42,68,.5)}
+dialog .actions{justify-content:flex-end}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:26px 20px}
+ .hero-art{max-width:230px;margin:0 auto;width:100%}
+ .intro-grid,.chart-grid{grid-template-columns:1fr}
+ .activity-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .topbar-inner,.wrap{padding-left:14px;padding-right:14px}
+ .brand-sub{display:none}
+ .brand-logo{width:36px;height:36px}
+ .brand-title{font-size:15px}
+ .save-status{font-size:12px;max-width:42%}
+ main{padding-top:14px}
+ .hero{padding:22px 18px;border-radius:20px;gap:12px}
+ .hero p{font-size:16px}
+ .hero-art{max-width:180px}
+ .card,.question{padding:18px 14px;border-radius:16px}
+ .choices{grid-template-columns:1fr}
+ .either{grid-template-columns:1fr;gap:5px}
+ .or{text-align:center;line-height:1.2}
+ .top-grid{grid-template-columns:1fr;gap:10px}
+ .theme-card{padding:16px;display:grid;grid-template-columns:44px 1fr;column-gap:10px}
+ .theme-card .rank{grid-column:2}
+ .theme-card .theme-emoji{grid-column:1;grid-row:1/4;align-self:center;margin:0}
+ .theme-card h3,.theme-card p{grid-column:2}
+ .emoji-options{gap:4px}
+ .emoji-option{padding:8px 1px;border-radius:10px}
+ .emoji-option .face{font-size:23px}
+ .emoji-option .face-label{font-size:11px;letter-spacing:-.1px}
+ .nav .btn{flex:1;padding-left:10px;padding-right:10px}
+ .summary-hero{padding:22px 18px}
+ .combo{padding:13px;gap:10px}
+ .progress-wrap{padding:12px}
+ .intro-bottom .btn.lg{width:100%}
+ .footer-inner{align-items:flex-start;flex-direction:column}
+}
+.radar{max-width:560px;margin:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff;color:#1f2a44;font-size:11pt;line-height:1.35}
+ .topbar,footer,.no-print,dialog{display:none!important}
+ .wrap{max-width:none;padding:0}
+ main{padding:0;min-height:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .card,.summary-hero{box-shadow:none;border:1px solid #ccd3e2}
+ .summary-hero{padding:14px 18px;margin-bottom:12px;border-radius:12px}
+ .summary-hero h1{font-size:24pt;margin-bottom:6px}
+ .summary-hero p{margin-bottom:4px}
+ .eyebrow{padding:0;margin-bottom:4px;background:none}
+ .top-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+ .theme-card{display:block;padding:10px;border-radius:10px}
+ .theme-card .theme-emoji{font-size:22px;margin:0}
+ .theme-card h3{font-size:12pt;margin:2px 0}
+ .theme-card p,.activity p{font-size:10pt}
+ .summary-section{padding:12px 14px;margin-bottom:12px;border-radius:12px}
+ h2{font-size:15pt;margin-bottom:8px}
+ .chart-grid{grid-template-columns:1fr 1.15fr;gap:12px}
+ .radar{max-height:270px}
+ .bars{gap:5px}
+ .bar-label{font-size:9pt;margin:0}
+ .bar-svg{height:7px}
+ .combo{padding:8px 10px;margin-top:6px;gap:8px}
+ .combo h3{font-size:10pt;margin:0}
+ .combo-icon{font-size:18px}
+ .activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .activity{padding:8px}
+ .theme-card,.combo,.activity,.quote,.mixed,.closing{break-inside:avoid}
+ h2,h3{break-after:avoid}
+ .closing{padding:14px}
+ .closing .big{display:none}
+ .summary-details{display:none}
+}
+
+.activity-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.activity-four{grid-template-columns:1fr}.summary-nav{flex-direction:column}.summary-nav>.btn,.summary-nav .actions .btn{width:100%}.summary-nav .actions{width:100%;flex-direction:column}}
+@media print{.activity-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<div class="brand"><span class="brand-logo" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.8 6.6L22 11l-7.2 2.6L12 21l-2.8-7.4L2 11l7.2-2.4L12 2z" fill="currentColor"/></svg></span><div><div class="brand-title">Zofie's Discovery Space</div><div class="brand-sub">Explore what makes you curious</div></div></div>
+<div class="save-status" id="saveStatus" role="status"></div>
+</div></header>
+<main id="main" class="wrap"></main>
+<footer class="wrap"><div class="footer-inner"><p>Made for Zofie · Your interests are yours to explore.</p><button class="btn small" id="footerReset" data-action="reset" hidden>Start again</button></div></footer>
+<dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDesc"><h2 id="resetTitle">Start again, Zofie?</h2><p id="resetDesc">This will clear all your answers on this device. You can't undo this.</p><div class="actions"><button class="btn primary" data-action="cancel-reset" autofocus>Keep my answers</button><button class="btn danger" data-action="confirm-reset">Clear and start again</button></div></dialog>
+<noscript><p class="wrap">Please turn on JavaScript in your browser to use this questionnaire.</p></noscript>
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   Interest themes, questions and transparent scoring
+   ============================================================ */
+const THEMES = {
+  EXP: {
+    name: "Curious Explorer", short: ["Curious", "Explorer"], emoji: "🔭",
+    desc: "You love asking questions and finding out how the world works.",
+    colour: "#3b6fe0", tint: "#eaf0ff",
+    tags: ["finding out how things work"],
+    activities: [
+      {title:"Keep a wonder notebook", text:"Write down one question each day. Pick one at the weekend and try to find clues through books, observations or a simple experiment."},
+      {title:"Explore the night sky", text:"Look at the Moon over a week and sketch how it changes. Then find out why it looks different on different nights."}
+    ]
+  },
+  STO: {
+    name: "Storyteller & Communicator", short: ["Storyteller &", "Communicator"], emoji: "📚",
+    desc: "You enjoy sharing ideas, telling stories and helping people understand one another.",
+    colour: "#7255d9", tint: "#f0ebff",
+    tags: ["telling stories"],
+    activities: [
+      {title:"Interview someone older", text:"Ask a family member about their childhood in Singapore. Turn their memories into a short story or a mini audio recording."},
+      {title:"A choose-your-own adventure", text:"Write a one-page story with two possible endings, and let a friend decide which path to take."}
+    ]
+  },
+  MAK: {
+    name: "Maker & Builder", short: ["Maker &", "Builder"], emoji: "🧱",
+    desc: "You like using your hands to make, mend and improve real things.",
+    colour: "#b45309", tint: "#fff2df",
+    tags: ["making things"],
+    activities: [
+      {title:"Build a marble run", text:"Use recycled cardboard tubes and tape to make a winding path for a marble. Change the design until the marble reaches the end."},
+      {title:"Make something useful", text:"Turn an old box into a desk organiser, or try a simple new snack recipe with an adult."}
+    ]
+  },
+  ART: {
+    name: "Artist & Designer", short: ["Artist &", "Designer"], emoji: "🎨",
+    desc: "You enjoy colours, shapes and making things beautiful and easy to enjoy.",
+    colour: "#c2387a", tint: "#ffebf3",
+    tags: ["creating art and designs"],
+    activities: [
+      {title:"Redesign a public space", text:"Sketch a new look for an MRT station or a library corner. Think about colours, signs and how people would feel there."},
+      {title:"Design a pattern", text:"Look for patterns in shophouses, tiles or leaves. Use them to design your own bookmark or postcard."}
+    ]
+  },
+  PUZ: {
+    name: "Puzzle Solver & Systems Thinker", short: ["Puzzle Solver &", "Systems Thinker"], emoji: "🧩",
+    desc: "You enjoy spotting patterns, solving problems and seeing how parts fit together.",
+    colour: "#286fa0", tint: "#e5f3fb",
+    tags: ["solving puzzles and understanding systems"],
+    activities: [
+      {title:"Invent a board game", text:"Create a board, some rules and a few surprise cards. Play it with someone, then improve any rule that feels confusing."},
+      {title:"Map a journey", text:"Draw how rainwater travels from your roof to the sea, or map the steps of your morning routine and find a way to make it smoother."}
+    ]
+  },
+  NAT: {
+    name: "Nature & Living Things", short: ["Nature &", "Living Things"], emoji: "🌿",
+    desc: "You are curious about animals, plants and the natural world around you.",
+    colour: "#187d50", tint: "#e2f5eb",
+    tags: ["exploring nature and living things"],
+    activities: [
+      {title:"Go on a mini nature hunt", text:"Spend 20 minutes in a park or garden. Note five living things you see, such as birds, ants or ferns, and find out more about one of them."},
+      {title:"Grow a tiny garden", text:"Plant some seeds, like kangkung or mung beans, and record how they grow over two weeks."}
+    ]
+  },
+  TEC: {
+    name: "Tech & Future Tinkerer", short: ["Tech & Future", "Tinkerer"], emoji: "🤖",
+    desc: "You like exploring gadgets, coding and new ideas for how technology could work.",
+    colour: "#4f55d6", tint: "#eaebff",
+    tags: ["tinkering with technology"],
+    activities: [
+      {title:"Create a small coding project", text:"Use a block-coding tool such as Scratch to make a short animation or a simple game."},
+      {title:"Test a smart tool", text:"With an adult, ask an AI tool a question you already know the answer to. Check its reply and talk about what it did well and what it got wrong."}
+    ]
+  },
+  CAR: {
+    name: "Carer & Helper", short: ["Carer &", "Helper"], emoji: "💛",
+    desc: "You notice how others feel and enjoy making life better for them.",
+    colour: "#c24f3d", tint: "#ffeee9",
+    tags: ["caring for others"],
+    activities: [
+      {title:"Make a kindness kit", text:"Create a small box of cheerful notes and calming activities to share with someone who needs a lift."},
+      {title:"Make something easier", text:"Think of a person who finds a daily task tricky. Ask how you could help, and make a small guide or tool for them."}
+    ]
+  },
+  ORG: {
+    name: "Organiser & Leader", short: ["Organiser &", "Leader"], emoji: "🎯",
+    desc: "You enjoy bringing people together, making plans and turning ideas into action.",
+    colour: "#a35d00", tint: "#fff5d9",
+    tags: ["organising people"],
+    activities: [
+      {title:"Plan a family game afternoon", text:"Choose the games, make a simple timetable and give everyone a job. Afterwards, ask what everyone enjoyed."},
+      {title:"Start a small community project", text:"Organise a book swap with classmates or neighbours. Decide together on fair rules for sharing."}
+    ]
+  },
+  PER: {
+    name: "Performer & Expresser", short: ["Performer &", "Expresser"], emoji: "🎭",
+    desc: "You enjoy expressing feelings and ideas through music, movement, play and performance.",
+    colour: "#a13eb5", tint: "#f8e9fc",
+    tags: ["expressing yourself through music, movement or play"],
+    activities: [
+      {title:"Make a sound story", text:"Use your voice and everyday objects to create the sounds of a busy hawker centre or a rainy forest."},
+      {title:"Create a mini performance", text:"Make up a one-minute dance, song or comedy skit and share it with family or friends, if you'd like to."}
+    ]
+  }
+};
+
+const o = (e, t, w) => ({e, t, w});
+
+const SECTIONS = [
+  {
+    title: "Things I enjoy", emoji: "🌈",
+    intro: "Let's start with the things that make you happy in your everyday life.",
+    questions: [
+      {id:"q1", type:"multi", max:3, title:"What do you enjoy doing in your free time?", options:[
+        o("📖","Reading, telling jokes or making up stories",{STO:3}),
+        o("🎨","Drawing, painting or decorating things",{ART:3}),
+        o("🧱","Building with Lego, cooking or making crafts",{MAK:3}),
+        o("🌳","Playing outside or looking after plants and pets",{NAT:3}),
+        o("💻","Playing with apps, coding or gadgets",{TEC:3}),
+        o("🧩","Doing puzzles, board games or maths challenges",{PUZ:3}),
+        o("🔎","Learning new facts and watching documentaries",{EXP:3}),
+        o("🤝","Helping family or spending time caring for friends",{CAR:3}),
+        o("🎉","Planning games and getting friends together",{ORG:3}),
+        o("🎵","Singing, dancing or acting",{PER:3})
+      ]},
+      {id:"q2", type:"single", title:"It's a free Saturday morning. Which plan sounds the most fun?", options:[
+        o("🏛️","Visit a museum and ask lots of questions",{EXP:3}),
+        o("🦜","Walk through a nature park and spot wildlife",{NAT:3}),
+        o("✂️","Start a big building or cooking project",{MAK:3}),
+        o("📝","Make a comic or write a new story",{STO:2,ART:1}),
+        o("🎮","Invent a game on a computer",{TEC:2,PUZ:1}),
+        o("🎪","Plan a fun outing with friends",{ORG:2,CAR:1}),
+        o("💃","Practise a dance or put on a show for your family",{PER:3}),
+        o("🖌️","Paint something bright and colourful",{ART:3})
+      ]},
+      {id:"q3", type:"emoji", title:"How much would you enjoy each of these?", items:[
+        {t:"Explaining something interesting to a friend",w:{STO:2}},
+        {t:"Finding a quicker way to do a boring chore",w:{PUZ:2,TEC:1}},
+        {t:"Making a surprise to cheer someone up",w:{CAR:2}},
+        {t:"Learning why the tides go in and out",w:{EXP:2,NAT:1}}
+      ]},
+      {id:"q4", type:"text", title:"What is something you really enjoy, even if you don't often tell other people about it?", placeholder:"I really enjoy…"}
+    ]
+  },
+  {
+    title:"When time flies by", emoji:"⏰",
+    intro:"Sometimes we're having so much fun that we forget all about the clock.",
+    questions:[
+      {id:"q5", type:"multi", max:3, title:"Which of these can make you lose track of time?", options:[
+        o("🧐","Digging into an amazing discovery",{EXP:3}),
+        o("✍️","Writing or imagining stories",{STO:3}),
+        o("🛠️","Making something with my hands",{MAK:3}),
+        o("🖍️","Choosing colours and making things look lovely",{ART:3}),
+        o("🔍","Working out a tricky puzzle",{PUZ:3}),
+        o("🦋","Watching animals, insects or plants",{NAT:3}),
+        o("⚙️","Exploring how a new app or gadget works",{TEC:3}),
+        o("🎧","Listening to music, singing or dancing",{PER:3}),
+        o("💬","Talking with friends and listening to them",{CAR:2,STO:1}),
+        o("📋","Planning a project or arranging a game for others",{ORG:3})
+      ]},
+      {id:"q6", type:"either", title:"You look up and an hour has passed! Which would you rather have been doing?", items:[
+        {a:o("📚","Getting lost in a story",{STO:2}), b:o("🔧","Testing and fixing something I built",{MAK:2})},
+        {a:o("🌍","Discovering facts about a faraway place",{EXP:2}), b:o("🧩","Cracking a difficult riddle",{PUZ:2})},
+        {a:o("🌼","Exploring a garden",{NAT:2}), b:o("🖥️","Creating something on a computer",{TEC:2})}
+      ]},
+      {id:"q7", type:"slider", title:"Think about an activity you could do for hours.", items:[
+        {t:"Which part pulls you in the most?", left:"Making every detail just right", right:"Sharing the fun with other people", lw:{ART:2,PUZ:2}, rw:{PER:2,ORG:1,CAR:1}},
+        {t:"What makes it feel exciting?", left:"Finding out something I didn't know", right:"Bringing my own idea to life", lw:{EXP:3}, rw:{MAK:2,ART:1}}
+      ]},
+      {id:"q8", type:"text", title:"Tell us about a time when you forgot all about the clock. What were you doing?", placeholder:"I lost track of time when I was…"}
+    ]
+  },
+  {
+    title:"Problems I'd love to solve", emoji:"💡",
+    intro:"Some problems make us say, “Ooh, let me try!” Which ones are those for you?",
+    questions:[
+      {id:"q9", type:"multi", max:3, title:"Which problems would you most like to tackle?", options:[
+        o("🧩","A tricky puzzle with a hidden answer",{PUZ:3}),
+        o("⚖️","Something that doesn't seem fair",{ORG:2,CAR:2}),
+        o("🧸","A broken toy or object",{MAK:3}),
+        o("🕵️","A mystery nobody has explained",{EXP:3}),
+        o("💗","A friend who is feeling sad",{CAR:3}),
+        o("🖼️","A room or poster that could look prettier",{ART:3}),
+        o("⚡","A task that takes far too long",{TEC:2,PUZ:1}),
+        o("♻️","Rubbish in a park or by the sea",{NAT:3}),
+        o("🗣️","An idea that is hard for others to understand",{STO:3})
+      ]},
+      {id:"q10", type:"single", title:"Your class finds a safe, sealed box that makes strange sounds. What do you do first?", options:[
+        o("🔎","Investigate and guess what is inside",{EXP:3}),
+        o("📦","Build a stand or a tool to examine it",{MAK:3}),
+        o("🥁","Copy its sounds and turn them into a rhythm",{PER:3}),
+        o("📜","Invent a story about where it came from",{STO:3}),
+        o("🙋","Gather everyone and agree on a plan",{ORG:3}),
+        o("🧠","Look for a pattern in the sounds",{PUZ:3}),
+        o("📱","Use a device to record and study the sounds",{TEC:3})
+      ]},
+      {id:"q11", type:"either", title:"Two jobs need doing. Which one would you pick each time?", items:[
+        {a:o("🐕","Help look after a neighbourhood garden",{NAT:2}), b:o("🎨","Make a dull classroom corner prettier",{ART:2})},
+        {a:o("💞","Cheer up a friend who feels left out",{CAR:2}), b:o("🚦","Make the recess queue faster and fairer",{ORG:2,PUZ:1})},
+        {a:o("🤖","Fix a game that keeps going wrong",{TEC:2,PUZ:1}), b:o("🎬","Make a short film explaining a school project",{STO:2,ART:1})}
+      ]},
+      {id:"q12", type:"slider", title:"When you solve a problem, what matters most to you?", items:[
+        {t:"Slide towards the answer that feels more like you.", left:"Finding the cleverest solution", right:"Making sure everyone feels okay", lw:{PUZ:3}, rw:{CAR:3}},
+        {t:"Which kind of mystery would you choose?", left:"A mystery about how the natural world works", right:"A mystery made by people, like a hidden code", lw:{EXP:2,NAT:2}, rw:{PUZ:2,TEC:1}}
+      ]}
+    ]
+  },
+  {
+    title:"How I like to create", emoji:"🛠️",
+    intro:"There are so many ways to turn an idea into something real.",
+    questions:[
+      {id:"q13", type:"multi", max:3, title:"How do you most like to create or build things?", options:[
+        o("🎨","Drawing, painting or designing",{ART:3}),
+        o("📖","Writing stories or poems",{STO:3}),
+        o("🧱","Lego, crafts or building models",{MAK:3}),
+        o("🧁","Cooking or baking",{MAK:2,CAR:1}),
+        o("💻","Coding or making digital games",{TEC:3,PUZ:1}),
+        o("🎹","Making music",{PER:3}),
+        o("🩰","Making up dances or acting scenes",{PER:3,STO:1}),
+        o("📷","Taking photos or making videos",{ART:2,STO:1,TEC:1}),
+        o("🎈","Organising parties, games or events",{ORG:3}),
+        o("🌱","Growing plants or making a mini garden",{NAT:3})
+      ]},
+      {id:"q14", type:"emoji", title:"How would you feel about trying these projects?", items:[
+        {t:"Building a moving model out of recycled things",w:{MAK:2,PUZ:1}},
+        {t:"Writing the next chapter of a favourite story",w:{STO:2}},
+        {t:"Designing a colourful new playground",w:{ART:2,ORG:1}},
+        {t:"Making a short video with music and dancing",w:{PER:2,TEC:1}}
+      ]},
+      {id:"q15", type:"single", title:"You and your friends are making a mini adventure world. Which part would you choose?", options:[
+        o("✍️","Write about the characters and their adventures",{STO:3}),
+        o("🗺️","Draw the map and design the scenery",{ART:3}),
+        o("🏠","Build the houses and bridges",{MAK:3}),
+        o("💡","Add lights, buttons or coding effects",{TEC:3}),
+        o("🔐","Create the rules and hidden puzzles",{PUZ:3}),
+        o("🐘","Imagine the animals, plants and habitats",{NAT:3}),
+        o("📅","Plan who does what and keep everyone on track",{ORG:3}),
+        o("🎭","Act as a character and welcome visitors",{PER:2,CAR:1}),
+        o("🔍","Research real places for ideas",{EXP:3})
+      ]},
+      {id:"q16", type:"either", title:"This or that: time to start creating!", items:[
+        {a:o("📐","Make a clear plan before I start",{ORG:2,PUZ:1}), b:o("✨","Start making things and see what happens",{ART:2,MAK:1})},
+        {a:o("🍓","Cook something to make someone happy",{CAR:2,MAK:1}), b:o("🧪","Try mixing unusual, safe ingredients to see what happens",{EXP:2,MAK:1})},
+        {a:o("🎁","Make a handmade gift",{MAK:2,CAR:1}), b:o("🎤","Write and perform a song as a gift",{PER:2,STO:1})}
+      ]}
+    ]
+  },
+  {
+    title:"People, ideas and things", emoji:"🧭",
+    intro:"There's no perfect way to spend your time. Let's see what suits you.",
+    questions:[
+      {id:"q17", type:"slider", title:"Where do you feel most at home?", items:[
+        {t:"After a busy school day…", left:"I want to be with people", right:"I want some quiet time on my own", lw:{CAR:1,ORG:1,PER:1}, rw:{ART:1,EXP:1,PUZ:1}},
+        {t:"When I start a new project…", left:"I'd love a team to work with", right:"I'd like to try it by myself first", lw:{ORG:2,STO:1}, rw:{MAK:1,EXP:1,ART:1}}
+      ]},
+      {id:"q18", type:"multi", max:2, title:"What do you most enjoy working with?", options:[
+        o("👥","People — talking, playing and helping together",{CAR:2,ORG:2,STO:1}),
+        o("💭","Ideas — imagining, wondering and daydreaming",{EXP:2,STO:1,ART:1}),
+        o("🪵","Objects — touching, building and changing things",{MAK:3}),
+        o("🔄","Systems — patterns, rules and how parts fit together",{PUZ:3,TEC:1}),
+        o("🐾","Living things — animals, plants and tiny creatures",{NAT:3}),
+        o("🎶","Feelings and expression — sounds, movement and moods",{PER:2,ART:1})
+      ]},
+      {id:"q19", type:"slider", title:"Move each slider to show what you prefer.", items:[
+        {t:"Learning about something new", left:"Imagining ideas in my head", right:"Handling real objects", lw:{EXP:2,STO:1}, rw:{MAK:2,NAT:1}},
+        {t:"Doing a group task", left:"Following an organised set of steps", right:"Exploring freely and changing the plan", lw:{PUZ:2,ORG:2}, rw:{ART:2,EXP:1}},
+        {t:"Showing what I made", left:"Sharing it with lots of people", right:"Sharing it with one close friend", lw:{PER:2,ORG:1}, rw:{CAR:2,STO:1}}
+      ]},
+      {id:"q20", type:"either", title:"Quick picks! Choose the one you like more.", items:[
+        {a:o("🗣️","Talk through my thoughts with someone",{STO:2,CAR:1}), b:o("🤔","Think things through quietly",{PUZ:2,EXP:1})},
+        {a:o("🗂️","Arrange things so they run smoothly",{ORG:2,PUZ:1}), b:o("🎊","Add a fun surprise to the day",{PER:2,ART:1})},
+        {a:o("✋","Learn by using my hands",{MAK:2,NAT:1}), b:o("⌨️","Learn by using digital tools",{TEC:2})}
+      ]}
+    ]
+  },
+  {
+    title:"Wonders of the world", emoji:"🌍",
+    intro:"What makes you wonder? Pick the face that matches how curious you feel.",
+    questions:[
+      {id:"q21", type:"emoji", scale:"curious", title:"How curious are you about these wonders?", items:[
+        {t:"🚀 Space and faraway planets",w:{EXP:2}},
+        {t:"🐠 Oceans and sea creatures",w:{NAT:2,EXP:1}},
+        {t:"🦜 Animals and the way they live",w:{NAT:2}},
+        {t:"💪 How the human body works",w:{EXP:1,CAR:1}}
+      ]},
+      {id:"q22", type:"emoji", scale:"curious", title:"And how curious are you about these?", items:[
+        {t:"🏺 History and life long ago",w:{STO:1,EXP:1}},
+        {t:"🌐 Other countries, cultures and languages",w:{STO:2,CAR:1}},
+        {t:"🤖 How machines and AI work",w:{TEC:2,MAK:1}},
+        {t:"🚆 How cities, shops and transport are organised",w:{PUZ:1,ORG:2}}
+      ]},
+      {id:"q23", type:"single", title:"A magic door opens to any place you choose. Where do you go?", options:[
+        o("🪐","A floating station above the Earth, full of stars to study",{EXP:3}),
+        o("🌊","A deep underwater garden",{NAT:3}),
+        o("🔨","A workshop filled with tools and unusual materials",{MAK:3,TEC:1}),
+        o("📚","A huge library of stories from every country",{STO:3}),
+        o("🌀","A giant maze full of clever puzzles",{PUZ:3}),
+        o("🎆","A festival of music, dance and colour",{PER:2,ART:2}),
+        o("🏘️","A friendly village where everyone helps one another",{CAR:2,ORG:1})
+      ]},
+      {id:"q24", type:"text", title:"What is one question about the world that you would love to know the answer to?", placeholder:"I wonder why…"}
+    ]
+  },
+  {
+    title:"Friends, fairness and teamwork", emoji:"🤝",
+    intro:"Think about what you enjoy when you're doing things with other people.",
+    questions:[
+      {id:"q25", type:"single", title:"Your group is preparing a class activity. What would you like to do?", options:[
+        o("📋","Bring everyone's ideas together and make a plan",{ORG:3}),
+        o("🤗","Check that everyone feels included and happy",{CAR:3}),
+        o("🎨","Design the decorations and posters",{ART:3}),
+        o("✂️","Build the things we need",{MAK:3}),
+        o("✉️","Write the invitations or the script",{STO:3}),
+        o("🎤","Speak, sing or perform in front of the class",{PER:3}),
+        o("🌿","Make the activity kind to nature by reusing materials",{NAT:3}),
+        o("💻","Set up a digital quiz or challenge",{TEC:2,PUZ:1}),
+        o("🔎","Find interesting facts for the activity",{EXP:3})
+      ]},
+      {id:"q26", type:"single", title:"Two classmates are arguing because taking turns hasn't been fair. What feels most like you?", options:[
+        o("💗","Listen to both of them and comfort them",{CAR:3}),
+        o("⚖️","Help the group agree on a fair way to take turns",{ORG:3}),
+        o("😄","Cheer everyone up with a funny joke or game",{PER:3}),
+        o("⏱️","Make a simple timer or tool to help them share",{MAK:2,TEC:2}),
+        o("🧩","Work out a clever system, like a rotating timetable",{PUZ:3}),
+        o("💬","Explain to everyone why fairness matters",{STO:2,CAR:1}),
+        o("❓","Ask questions to find out what really happened",{EXP:2,STO:1})
+      ]},
+      {id:"q27", type:"emoji", title:"How much would you enjoy…", items:[
+        {t:"Helping someone learn something new",w:{CAR:2,STO:1}},
+        {t:"Speaking up when something is unfair",w:{ORG:1,CAR:1,STO:1}},
+        {t:"Looking after gardens or living things in Singapore",w:{NAT:2,CAR:1}},
+        {t:"Leading a group game",w:{ORG:2,PER:1}}
+      ]},
+      {id:"q28", type:"text", title:"If you could make one thing kinder or fairer at school, at home or anywhere in Singapore, what would it be?", placeholder:"I would like to…"}
+    ]
+  },
+  {
+    title:"Imagine the future", emoji:"🚀",
+    intro:"Let's jump 10 to 12 years into the future. AI can do many new things, and you can mix your interests in any way you like!",
+    questions:[
+      {id:"q29", type:"single", title:"If you had a robot helper for a day, what would you ask it to do with you?", options:[
+        o("🌌","Explore a mysterious cave or travel among the stars",{EXP:3}),
+        o("🌍","Collect stories from people all around the world",{STO:3}),
+        o("🏡","Build an amazing tree house",{MAK:3}),
+        o("🎨","Turn my neighbourhood into a colourful artwork",{ART:3}),
+        o("🧩","Solve a huge puzzle and find hidden patterns",{PUZ:3}),
+        o("🐢","Clean the sea and care for animals",{NAT:3}),
+        o("⚙️","Show me how it works, so we can improve it together",{TEC:3}),
+        o("💛","Visit people who are lonely and bring them joy",{CAR:3}),
+        o("🎪","Organise a big celebration with music and games",{ORG:2,PER:2})
+      ]},
+      {id:"q30", type:"single", title:"Which superpower of the mind would you pick?", options:[
+        o("🐾","Understand every language, including the sounds animals make",{NAT:2,STO:2}),
+        o("🧠","Remember every discovery and instantly ask the next big question",{EXP:3}),
+        o("🕸️","See how all the parts of any problem connect",{PUZ:3}),
+        o("✨","Imagine a new object and know how to build it",{MAK:2,TEC:2}),
+        o("💗","Understand how others feel so I can help them",{CAR:3}),
+        o("🌈","Turn my daydreams into pictures, music or dance",{ART:2,PER:2}),
+        o("🌟","Help any group work together happily",{ORG:3})
+      ]},
+      {id:"q31", type:"slider", title:"In the future, how would you most like to use AI?", items:[
+        {t:"AI could help you…", left:"Discover answers to big questions", right:"Create brand-new things", lw:{EXP:3}, rw:{ART:2,MAK:1,STO:1}},
+        {t:"AI could also help you…", left:"Care for people and other living things", right:"Make complicated tasks quicker and simpler", lw:{CAR:2,NAT:2}, rw:{TEC:2,PUZ:2}},
+        {t:"If you worked on a big future project, would you rather…", left:"Bring a team together to do it", right:"Share the result with the world as a story or show", lw:{ORG:3}, rw:{STO:2,PER:2}}
+      ]},
+      {id:"q32", type:"text", title:"Invent a gadget, an app or a place that would make the world better. What is it, and who would it help?", placeholder:"I would invent…"}
+    ]
+  }
+];
+
+/* One insight for every pair of themes: 10 × 9 ÷ 2 = 45. */
+const PAIRS = {
+"EXP+STO":"You love figuring out how things work AND telling stories — you could help others understand amazing new discoveries.",
+"EXP+MAK":"You love asking questions AND making things with your hands — you could build models to find out how the world works.",
+"EXP+ART":"You love discovering new things AND creating art — you could turn hidden wonders into pictures that everyone can enjoy.",
+"EXP+PUZ":"You love mysteries about the world AND solving puzzles — you could connect clues to uncover ideas nobody has noticed yet.",
+"EXP+NAT":"You love exploring big questions AND learning about living things — you could discover new ways for people and nature to thrive together.",
+"EXP+TEC":"You love finding out how things work AND tinkering with technology — you could use new tools to explore places and ideas we cannot reach today.",
+"EXP+CAR":"You love learning new things AND caring for others — you could turn discoveries into kinder, healthier ways of living.",
+"EXP+ORG":"You love exploring questions AND bringing people together — you could lead groups on shared adventures to find new answers.",
+"EXP+PER":"You love discovering things AND expressing yourself — you could bring new knowledge to life through music, movement or play.",
+
+"STO+MAK":"You love telling stories AND building things — you could make whole worlds that people can touch, explore and play in.",
+"STO+ART":"You love stories AND art — you could share big feelings and ideas through comics, pictures and interactive tales.",
+"STO+PUZ":"You love communicating AND solving puzzles — you could make complicated ideas clear and create brilliant mysteries for others.",
+"STO+NAT":"You love storytelling AND living things — you could share nature's stories so more people want to look after it.",
+"STO+TEC":"You love telling stories AND using technology — you could create stories that people can step inside and change.",
+"STO+CAR":"You love communicating AND caring for others — you could help people feel heard, understood and connected.",
+"STO+ORG":"You love sharing ideas AND organising people — you could bring a whole community together around one exciting idea.",
+"STO+PER":"You love stories AND performing — you could invent shows and experiences that let people feel part of the story.",
+
+"MAK+ART":"You love building AND designing — you could create useful, beautiful objects and places for the future.",
+"MAK+PUZ":"You love making things AND solving puzzles — you could build clever inventions and improve them step by step.",
+"MAK+NAT":"You love building things AND caring about nature — you could make homes, gardens or tools that help living things thrive.",
+"MAK+TEC":"You love making things AND tinkering with technology — you could turn your ideas into gadgets that move, sense and respond.",
+"MAK+CAR":"You love creating things AND helping others — you could make special tools that make life easier for people who need them.",
+"MAK+ORG":"You love building AND organising people — you could gather friends to bring big shared projects to life.",
+"MAK+PER":"You love making things AND expressing yourself — you could build costumes, stages or instruments for unforgettable shows.",
+
+"ART+PUZ":"You love art AND solving puzzles — you could design beautiful things that are also clever and easy to use.",
+"ART+NAT":"You love art AND nature — you could create colourful spaces inspired by plants, animals and the sea.",
+"ART+TEC":"You love designing AND technology — you could make digital worlds and tools that feel friendly and beautiful.",
+"ART+CAR":"You love art AND caring for others — you could create comforting pictures and spaces that brighten someone's day.",
+"ART+ORG":"You love designing AND organising — you could gather people to transform shared spaces into welcoming places.",
+"ART+PER":"You love art AND performing — you could mix colour, movement and sound to create brand-new kinds of art.",
+
+"PUZ+NAT":"You love puzzles AND living things — you could study patterns in nature and find ways to keep parks and waterways healthy.",
+"PUZ+TEC":"You love understanding systems AND technology — you could create helpful games and decide on fair ways for people to work with AI.",
+"PUZ+CAR":"You love solving puzzles AND helping others — you could find clever ways to make difficult moments easier for people.",
+"PUZ+ORG":"You love understanding systems AND organising people — you could arrange plans, people and resources so that everything works well together.",
+"PUZ+PER":"You love puzzles AND performing — you could invent playful games, riddles and shows that get everyone thinking.",
+
+"NAT+TEC":"You love nature AND technology — you could use smart tools to listen to forests, watch over the sea or grow food in new ways.",
+"NAT+CAR":"You love living things AND caring for others — you could create gentle places where people, animals and plants all feel safe.",
+"NAT+ORG":"You love nature AND bringing people together — you could start group projects that make whole neighbourhoods greener.",
+"NAT+PER":"You love nature AND performing — you could use songs, dance or play to share the wonders of the living world.",
+
+"TEC+CAR":"You love technology AND helping others — you could shape future tools so they look after people and include everyone.",
+"TEC+ORG":"You love technology AND organising — you could use new tools to help groups share ideas and achieve big goals.",
+"TEC+PER":"You love technology AND performing — you could mix digital magic with music, dance or acting to create amazing experiences.",
+
+"CAR+ORG":"You love caring for others AND organising people — you could build friendly communities where everyone belongs and is treated fairly.",
+"CAR+PER":"You love helping others AND performing — you could use laughter, music or dance to help people feel happier and less alone.",
+
+"ORG+PER":"You love organising people AND performing — you could bring everyone together for celebrations, games and shared performances."
+};
+
+const MIXED_PROJECTS = {
+"EXP":"discover five surprising facts",
+"STO":"write a short story",
+"MAK":"build a model",
+"ART":"draw a colourful design",
+"PUZ":"invent a puzzle",
+"NAT":"include plants or animals",
+"TEC":"add a digital or gadget idea",
+"CAR":"make it helpful to someone",
+"ORG":"invite friends to join in",
+"PER":"perform or present it with sound and movement"
+};
+
+
+/* ============================================================
+   Saving, navigation, scoring and displaying results
+   ============================================================ */
+const STORAGE_KEY = "zofie-career-questionnaire-v1";
+const ALL_QUESTIONS = SECTIONS.flatMap(s => s.questions);
+const THEME_IDS = Object.keys(THEMES);
+const main = document.getElementById("main");
+let storageAvailable = true;
+
+function freshState(){ return {answers:{}, view:"intro", section:0, started:false}; }
+let state = freshState();
+
+function esc(value){
+  return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function isGrouped(q){ return ["emoji","slider","either"].includes(q.type); }
+function same(a,b){ return a !== undefined && a !== null && a === b; }
+
+function cleanAnswers(raw){
+  const clean = {};
+  if(!raw || typeof raw !== "object") return clean;
+  for(const q of ALL_QUESTIONS){
+    const v = raw[q.id];
+    if(v === undefined || v === null) continue;
+    if(q.type === "single" && Number.isInteger(v) && v >= 0 && v < q.options.length) clean[q.id] = v;
+    if(q.type === "multi" && Array.isArray(v)){
+      clean[q.id] = [...new Set(v)].filter(i => Number.isInteger(i) && i >= 0 && i < q.options.length).slice(0,q.max);
+    }
+    if(q.type === "text" && typeof v === "string") clean[q.id] = v.slice(0,600);
+    if(isGrouped(q) && Array.isArray(v)){
+      clean[q.id] = q.items.map((_,i) => {
+        const x = v[i];
+        if(q.type === "either") return x === 0 || x === 1 ? x : null;
+        return Number.isInteger(x) && x >= 0 && x <= 4 ? x : null;
+      });
+    }
+  }
+  return clean;
+}
+
+function load(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(!saved) return;
+    const parsed = JSON.parse(saved);
+    if(!parsed || typeof parsed !== "object") return;
+    state.answers = cleanAnswers(parsed.answers);
+    state.started = Boolean(parsed.started);
+    state.section = Number.isInteger(parsed.section) ? Math.max(0,Math.min(SECTIONS.length-1,parsed.section)) : 0;
+    state.lastView = parsed.view === "summary" || parsed.lastView === "summary" ? "summary" :
+      (parsed.view === "questions" || parsed.lastView === "questions" ? "questions" : "intro");
+  }catch(err){
+    try{ localStorage.setItem(STORAGE_KEY+"-check","1"); localStorage.removeItem(STORAGE_KEY+"-check"); }
+    catch(e){ storageAvailable = false; }
+  }
+}
+function save(){
+  try{
+    const data = {...state};
+    if(state.view !== "intro") data.lastView = state.view;
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    storageAvailable = true;
+  }catch(err){ storageAvailable = false; }
+  updateSaveStatus();
+}
+function updateSaveStatus(){
+  const el = document.getElementById("saveStatus");
+  el.textContent = !storageAvailable ? "Saving is unavailable in this browser" :
+    (state.started ? "✓ Saved on this device" : "🔒 Private and offline");
+}
+
+function completion(q){
+  const v = state.answers[q.id];
+  if(v === undefined || v === null) return 0;
+  if(q.type === "text") return v.trim() ? 1 : 0;
+  if(q.type === "multi") return v.length ? 1 : 0;
+  if(isGrouped(q)) return q.items.reduce((n,_,i) => n + (v[i] !== null && v[i] !== undefined ? 1 : 0),0) / q.items.length;
+  return 1;
+}
+function answeredCount(){ return ALL_QUESTIONS.filter(q => completion(q) === 1).length; }
+
+function addWeights(target, weights, factor=1){
+  for(const [id,w] of Object.entries(weights || {})) target[id] += w * factor;
+}
+function zeroScores(){ return Object.fromEntries(THEME_IDS.map(id => [id,0])); }
+
+/* Each choice adds the weights listed above. Emoji answers add 0%, 50%,
+   100%, 150% or 200% of their item's weights. Slider answers share
+   points between the two ends. Written answers are reflected in the
+   summary but do not change the scores. */
+function calculateScores(){
+  const raw = zeroScores(), max = zeroScores();
+  for(const q of ALL_QUESTIONS){
+    const v = state.answers[q.id];
+    if(q.type === "single" || q.type === "multi"){
+      const selected = q.type === "single" ? (v === undefined ? [] : [v]) : (v || []);
+      selected.forEach(i => addWeights(raw,q.options[i].w));
+      for(const id of THEME_IDS){
+        const possible = q.options.map(op => op.w[id] || 0).sort((a,b) => b-a);
+        max[id] += possible.slice(0,q.type === "multi" ? q.max : 1).reduce((a,b) => a+b,0);
+      }
+    }else if(isGrouped(q)){
+      q.items.forEach((item,i) => {
+        const x = v ? v[i] : null;
+        const answered = x !== null && x !== undefined;
+        if(q.type === "emoji"){
+          if(answered) addWeights(raw,item.w,x/2);
+          addWeights(max,item.w,2);
+        }else if(q.type === "either"){
+          if(answered) addWeights(raw,x === 0 ? item.a.w : item.b.w);
+          for(const id of THEME_IDS) max[id] += Math.max(item.a.w[id] || 0,item.b.w[id] || 0);
+        }else if(q.type === "slider"){
+          if(answered){
+            addWeights(raw,item.lw,(4-x)/4);
+            addWeights(raw,item.rw,x/4);
+          }
+          for(const id of THEME_IDS) max[id] += Math.max(item.lw[id] || 0,item.rw[id] || 0);
+        }
+      });
+    }
+  }
+  return THEME_IDS.map((id,index) => ({
+    id, raw:raw[id], max:max[id],
+    percent:max[id] ? Math.round(raw[id]/max[id]*100) : 0,
+    ratio:max[id] ? raw[id]/max[id] : 0,
+    index
+  })).sort((a,b) => b.ratio-a.ratio || b.raw-a.raw || a.index-b.index);
+}
+function pairInsight(a,b){ return PAIRS[a+"+"+b] || PAIRS[b+"+"+a] || ""; }
+
+function choiceHTML(q, option, value, name, checked, multiple=false, item=null){
+  return '<label class="choice"><input type="'+(multiple?"checkbox":"radio")+'" name="'+name+'" value="'+value+'" data-q="'+q.id+'"'+(item===null?"":' data-item="'+item+'"')+(checked?" checked":"")+'>'+
+    '<span class="choice-emoji" aria-hidden="true">'+option.e+'</span><span class="choice-text">'+esc(option.t)+'</span><span class="check" aria-hidden="true">✓</span></label>';
+}
+
+const ENJOY_SCALE = [
+  ["😴","Not for me"],["😐","A little"],["🙂","It's okay"],["😄","Quite a lot"],["🤩","Love it!"]
+];
+const CURIOUS_SCALE = [
+  ["😴","Not really"],["😐","A little"],["🙂","Somewhat"],["😄","Very"],["🤩","So curious!"]
+];
+
+function sliderText(item,x){
+  if(x === null || x === undefined) return "Not answered yet";
+  if(x === 0) return "Definitely: "+item.left;
+  if(x === 1) return "A bit more: "+item.left;
+  if(x === 2) return "A bit of both";
+  if(x === 3) return "A bit more: "+item.right;
+  return "Definitely: "+item.right;
+}
+
+function questionHTML(q){
+  const num = ALL_QUESTIONS.indexOf(q)+1;
+  const v = state.answers[q.id];
+  const hints = {
+    single:"Choose one answer",
+    multi:"Choose up to "+q.max,
+    emoji:"Choose a face for each one",
+    slider:"Move the slider or tap a button below it",
+    either:"Pick one from each pair",
+    text:"Write a sentence or two — optional"
+  };
+  let body = "";
+  if(q.type === "single" || q.type === "multi"){
+    body = '<div class="choices '+(q.type==="multi"?"multi":"")+'">'+q.options.map((op,i) =>
+      choiceHTML(q,op,i,q.id,q.type==="multi" ? (v||[]).includes(i) : v===i,q.type==="multi")
+    ).join("")+'</div>';
+    if(q.type==="multi") body += '<p class="selection-count" id="count-'+q.id+'" aria-live="polite">'+(v||[]).length+' of '+q.max+' chosen</p>';
+  }else if(q.type === "emoji"){
+    const scale = q.scale === "curious" ? CURIOUS_SCALE : ENJOY_SCALE;
+    body = q.items.map((item,i) =>
+      '<fieldset class="subfield"><legend>'+esc(item.t)+'</legend><div class="subbody emoji-options">'+
+      scale.map((s,j) => '<label class="emoji-option"><input type="radio" name="'+q.id+'-'+i+'" value="'+j+'" data-q="'+q.id+'" data-item="'+i+'"'+(v && same(v[i],j)?" checked":"")+'>'+
+        '<span class="face" aria-hidden="true">'+s[0]+'</span><span class="face-label">'+s[1]+'</span></label>').join("")+
+      '</div></fieldset>'
+    ).join("");
+  }else if(q.type === "either"){
+    body = q.items.map((item,i) =>
+      '<fieldset class="subfield"><legend class="sr-only">Pair '+(i+1)+' of '+q.items.length+'</legend><div class="subbody either">'+
+      choiceHTML(q,item.a,0,q.id+"-"+i,Boolean(v && v[i]===0),false,i)+
+      '<span class="or" aria-hidden="true">or</span>'+
+      choiceHTML(q,item.b,1,q.id+"-"+i,Boolean(v && v[i]===1),false,i)+
+      '</div></fieldset>'
+    ).join("");
+  }else if(q.type === "slider"){
+    body = q.items.map((item,i) => {
+      const x = v ? v[i] : null;
+      const id = q.id+"-"+i;
+      return '<fieldset class="subfield"><legend>'+esc(item.t)+'</legend><div class="subbody">'+
+        '<div class="slider-ends" id="ends-'+id+'"><span>← '+esc(item.left)+'</span><span>'+esc(item.right)+' →</span></div>'+
+        '<input type="range" min="0" max="4" step="1" value="'+(x===null||x===undefined?2:x)+'" data-q="'+q.id+'" data-item="'+i+'" aria-label="'+esc(item.t+" "+item.left+" to "+item.right)+'" aria-valuetext="'+esc(x===null||x===undefined?"Not answered yet. Move the slider to choose.":sliderText(item,x))+'">'+
+        '<div class="ticks" role="group" aria-label="Choose a position for: '+esc(item.t)+'">'+
+        [0,1,2,3,4].map(j => '<button type="button" class="tick" data-slide="'+q.id+'" data-item="'+i+'" data-value="'+j+'" aria-pressed="'+(x===j)+'" aria-label="'+esc(sliderText(item,j))+'">'+["Far left","More left","Both equally","More right","Far right"][j]+'</button>').join("")+
+        '</div><div class="slider-tools"><span class="slider-state" id="state-'+id+'">'+esc(sliderText(item,x))+'</span></div></div></fieldset>';
+    }).join("");
+  }else if(q.type === "text"){
+    return '<div class="question" id="card-'+q.id+'"><div class="q-top"><span class="q-num">Question '+num+' of '+ALL_QUESTIONS.length+'</span><span class="q-hint">'+hints[q.type]+'</span></div>'+
+      '<label class="answer-label" for="'+q.id+'" style="display:block;font-size:1.18rem;font-weight:800;line-height:1.4;margin-bottom:16px">'+esc(q.title)+'</label>'+
+      '<textarea id="'+q.id+'" maxlength="600" data-q="'+q.id+'" placeholder="'+esc(q.placeholder)+'" aria-describedby="count-'+q.id+'">'+esc(v||"")+'</textarea>'+
+      '<div class="char-count" id="count-'+q.id+'">'+(v||"").length+' / 600</div></div>';
+  }
+  return '<div class="question" id="card-'+q.id+'"><div class="q-top"><span class="q-num">Question '+num+' of '+ALL_QUESTIONS.length+'</span><span class="q-hint">'+hints[q.type]+'</span></div>'+
+    '<fieldset><legend>'+esc(q.title)+'</legend><div class="q-body">'+body+'</div></fieldset></div>';
+}
+
+const HERO_ART = '<svg viewBox="0 0 340 300" role="img" aria-label="A colourful collection of interests joined together around a bright star">'+
+ '<circle cx="170" cy="150" r="135" fill="#ffffff" opacity=".65"/>'+
+ '<path d="M170 150 L78 73 M170 150 L262 72 M170 150 L64 190 M170 150 L274 190 M170 150 L170 260" stroke="#a99be8" stroke-width="3" stroke-dasharray="5 7"/>'+
+ '<circle cx="76" cy="73" r="39" fill="#fff"/><circle cx="263" cy="72" r="39" fill="#fff"/><circle cx="62" cy="191" r="39" fill="#fff"/><circle cx="276" cy="191" r="39" fill="#fff"/><circle cx="170" cy="259" r="32" fill="#fff"/>'+
+ '<g font-size="36" text-anchor="middle" dominant-baseline="central" aria-hidden="true"><text x="76" y="73">🌿</text><text x="263" y="72">🎨</text><text x="62" y="191">📚</text><text x="276" y="191">🤖</text><text x="170" y="259" font-size="29">🧩</text></g>'+
+ '<circle cx="170" cy="146" r="65" fill="#7255d9"/>'+
+ '<path d="M170 99 L184 130 L218 133 L192 155 L200 189 L170 171 L140 189 L148 155 L122 133 L156 130 Z" fill="#ffe08a" stroke="#fff6d6" stroke-width="3" stroke-linejoin="round"/>'+
+ '<path d="M165 14v18m-9-9h18M318 126v14m-7-7h14M19 130v12m-6-6h12" stroke="#7255d9" stroke-width="4" stroke-linecap="round"/>'+
+ '</svg>';
+
+function hasAnswers(){ return ALL_QUESTIONS.some(q => completion(q)>0); }
+
+function introHTML(){
+  const resume = state.started || hasAnswers();
+  const completed = state.lastView === "summary";
+  return '<section class="hero"><div><div class="eyebrow">✨ Just for you, Zofie</div>'+
+    '<h1>Zofie\'s Questionnaire for Career</h1>'+
+    '<p>Hello, Zofie! This is a chance to discover what makes you curious and what you love doing.</p>'+
+    '<p><strong>You don\'t need to pick a job.</strong> In 10 to 12 years, AI will have changed the way people work. Many future jobs don\'t even exist yet!</p>'+
+    '<p>Some of the most exciting possibilities will mix different interests. Imagine loving animals <strong>and</strong> coding <strong>and</strong> drawing. You could bring them together to create something new.</p>'+
+    '<div class="mix"><span class="pill">🌿 Animals</span><span class="pill">＋ 💻 Coding</span><span class="pill">＋ 🎨 Drawing</span><span class="pill">＝ ✨ Your own mix</span></div>'+
+    '</div><div class="hero-art">'+HERO_ART+'</div></section>'+
+    '<div class="intro-grid">'+
+    '<div class="card"><span class="info-icon" aria-hidden="true">💛</span><h3>Be yourself</h3><p>There are no right or wrong answers. Choose whatever feels most like you today.</p></div>'+
+    '<div class="card"><span class="info-icon" aria-hidden="true">⏱️</span><h3>Take your time</h3><p>It takes about 10–15 minutes. There are '+ALL_QUESTIONS.length+' questions in '+SECTIONS.length+' short sections.</p></div>'+
+    '<div class="card"><span class="info-icon" aria-hidden="true">🔖</span><h3>Stop and come back</h3><p>Your answers save automatically in this browser. You can stop whenever you like and continue later.</p></div>'+
+    '</div><div class="intro-bottom"><div class="actions">'+
+    (resume ? '<button class="btn primary lg" data-action="resume">'+(completed?"See my summary":"Continue where I left off")+' →</button><button class="btn" data-action="reset">Start again</button>' :
+    '<button class="btn primary lg" data-action="start">Let\'s begin, Zofie! →</button>')+
+    '</div><p class="muted small-text">🔒 Your answers stay in this browser on this device. They are not sent anywhere.<br>Please don\'t write passwords, your address or other private details.</p></div>';
+}
+
+function progressHTML(){
+  const count = answeredCount();
+  const pct = Math.round(ALL_QUESTIONS.reduce((n,q)=>n+completion(q),0)/ALL_QUESTIONS.length*100);
+  return '<div class="progress-wrap"><div class="progress-meta"><span>Section '+(state.section+1)+' of '+SECTIONS.length+'</span><span id="progressText">'+count+' of '+ALL_QUESTIONS.length+' questions answered</span></div>'+
+    '<div class="progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" id="progress"><div class="progress-fill" id="progressFill" style="width:'+pct+'%"></div></div>'+
+    '<div class="steps" aria-hidden="true">'+SECTIONS.map((s,i)=>'<span class="'+(i===state.section?"current":i<state.section?"done":"")+'"></span>').join("")+'</div></div>';
+}
+function updateProgress(){
+  const count=answeredCount();
+  const pct=Math.round(ALL_QUESTIONS.reduce((n,q)=>n+completion(q),0)/ALL_QUESTIONS.length*100);
+  document.getElementById("progressText").textContent=count+" of "+ALL_QUESTIONS.length+" questions answered";
+  document.getElementById("progress").setAttribute("aria-valuenow",String(pct));
+  document.getElementById("progressFill").style.width=pct+"%";
+}
+function sectionHTML(){
+  const s=SECTIONS[state.section];
+  const last=state.section===SECTIONS.length-1;
+  return progressHTML()+'<div class="section-heading"><h1 tabindex="-1" id="pageTitle" style="font-size:clamp(1.65rem,4vw,2.2rem);margin-bottom:8px"><span aria-hidden="true">'+s.emoji+'</span> '+esc(s.title)+'</h1><p>'+esc(s.intro)+'</p></div>'+
+    s.questions.map(questionHTML).join("")+
+    '<div id="warning" aria-live="polite"></div>'+
+    '<div class="nav"><button class="btn" data-action="back">← Back</button><button class="btn primary" data-action="next">'+(last?"See my summary ✨":"Next section →")+'</button></div>';
+}
+
+function radarHTML(scores){
+  const cx=210,cy=185,r=112;
+  const byId=Object.fromEntries(scores.map(s=>[s.id,s]));
+  const point=(i,ratio)=>{
+    const a=-Math.PI/2+i*2*Math.PI/THEME_IDS.length;
+    return [cx+Math.cos(a)*r*ratio,cy+Math.sin(a)*r*ratio];
+  };
+  const fmt=p=>p.map(n=>n.toFixed(1)).join(",");
+  let svg='<svg class="radar" viewBox="0 0 420 370" role="img" aria-labelledby="radarTitle radarDesc"><title id="radarTitle">Map of Zofie\'s interests</title><desc id="radarDesc">'+esc(scores.map(s=>THEMES[s.id].name+": "+s.percent+"%").join(", "))+'</desc>';
+  for(const ring of [.25,.5,.75,1]){
+    svg+='<polygon points="'+THEME_IDS.map((_,i)=>fmt(point(i,ring))).join(" ")+'" fill="'+(ring===1?"#f8f9ff":"none")+'" stroke="#d9e1f2" stroke-width="1"/>';
+  }
+  THEME_IDS.forEach((id,i)=>{
+    const p=point(i,1);
+    svg+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#d9e1f2"/>';
+  });
+  svg+='<polygon points="'+THEME_IDS.map((id,i)=>fmt(point(i,byId[id].ratio))).join(" ")+'" fill="#7255d9" fill-opacity=".25" stroke="#5c43c4" stroke-width="2.5" stroke-linejoin="round"/>';
+  THEME_IDS.forEach((id,i)=>{
+    const p=point(i,byId[id].ratio);
+    svg+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="#315fcb"/>';
+    const a=-Math.PI/2+i*2*Math.PI/THEME_IDS.length;
+    const lx=cx+Math.cos(a)*(r+17), ly=cy+Math.sin(a)*(r+17);
+    const cos=Math.cos(a), sin=Math.sin(a);
+    const anchor=cos>.25?"start":cos<-.25?"end":"middle";
+    let y=ly;
+    if(sin<-.8) y-=17;
+    else if(sin>.8) y+=10;
+    else y-=3;
+    svg+='<text x="'+lx.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+anchor+'" font-size="12" font-weight="700" fill="#1f2a44">'+
+      THEMES[id].short.map((line,j)=>'<tspan x="'+lx.toFixed(1)+'" dy="'+(j===0?0:13)+'">'+esc(line)+'</tspan>').join("")+'</text>';
+  });
+  return svg+'</svg>';
+}
+
+function summaryHTML(){
+  const scores=calculateScores();
+  const positive=scores.filter(s=>s.raw>0);
+  if(!positive.length){
+    return '<section class="card"><h1 id="pageTitle" tabindex="-1">Let\'s find a few clues first, Zofie</h1><p>There aren\'t enough answers yet to draw your interest map. Go back and try a few questions — there are no wrong answers!</p><div class="actions"><button class="btn primary" data-action="review-start">Go to the questions</button></div></section>';
+  }
+  const top=positive.slice(0,3);
+  const date=new Date().toLocaleDateString("en-SG",{day:"numeric",month:"long",year:"numeric"});
+  let html='<section class="summary-hero"><div class="eyebrow">✨ Your interest map · '+esc(date)+'</div><h1 id="pageTitle" tabindex="-1">Look what makes you curious, Zofie!</h1>'+
+    '<p>Thank you for sharing so much about yourself. Here are the interests that shone through in your answers today.</p></section>';
+
+  html+='<div class="top-grid">'+top.map((s,i)=>{
+    const t=THEMES[s.id];
+    return '<article class="theme-card" data-top="'+s.id+'" style="--tint:'+t.tint+'"><div class="rank">Top interest '+(i+1)+'</div><div class="theme-emoji" aria-hidden="true">'+t.emoji+'</div><h3>'+esc(t.name)+'</h3><p>'+esc(t.desc)+'</p></article>';
+  }).join("")+'</div>';
+
+  const nearTie=scores.length>3 && top.length===3 && scores[3].raw>0 && Math.abs(scores[2].ratio-scores[3].ratio)<0.000001;
+  if(nearTie){
+    const tied=scores.filter(s=>Math.abs(s.ratio-scores[2].ratio)<0.000001);
+    html+='<p class="note">Some of your interests are tied! '+esc(tied.map(s=>THEMES[s.id].name).join(", "))+' have the same score. Have a look at all of them in your chart below.</p>';
+  }
+
+  html+='<section class="card summary-section"><h2>Your interest chart</h2><p class="muted small-text">These bars show how strongly each interest appeared in your answers. They are not marks, and a shorter bar doesn\'t mean you are bad at something.</p><div class="chart-grid"><div>'+radarHTML(scores)+'</div><div class="bars">'+
+    scores.map(s=>{
+      const t=THEMES[s.id];
+      return '<div class="bar-row"><div class="bar-label"><span><span aria-hidden="true">'+t.emoji+'</span> '+esc(t.name)+'</span><span>'+s.percent+'%</span></div>'+
+        '<svg class="bar-svg" aria-hidden="true" focusable="false"><rect width="100%" height="10" rx="5" fill="#e8edf7"/><rect width="'+s.percent+'%" height="10" rx="5" fill="'+t.colour+'"/></svg></div>';
+    }).join("")+
+    '</div></div><details class="summary-details"><summary>How was my interest map made?</summary><p class="small-text muted">Each choice adds points to one or more interests. Your faces and sliders add points too. Each interest\'s points are compared with the most it could receive, so interests can be compared fairly. Your written answers are shared back with you below and don\'t change the chart. The chart lists your interests from the strongest to the least strong.</p></details></section>';
+
+  html+='<section class="card summary-section"><h2>Your special mix</h2><p>In the future, mixing interests in your own way could lead to exciting new possibilities. Here is what your interests could look like together.</p>';
+  const pairs=[];
+  if(top.length>=2) pairs.push([0,1]);
+  if(top.length>=3) pairs.push([0,2],[1,2]);
+  pairs.forEach(([i,j])=>{
+    const a=top[i].id,b=top[j].id;
+    html+='<div class="combo" data-pair="'+a+'+'+b+'"><div class="combo-icon" aria-hidden="true">'+THEMES[a].emoji+'</div><div><h3>'+esc(THEMES[a].name)+' + '+esc(THEMES[b].name)+'</h3><p>'+esc(pairInsight(a,b))+'</p></div></div>';
+  });
+  if(!pairs.length) html+='<p>Try answering a few more questions to discover how your interests fit together.</p>';
+  html+='</section>';
+
+  const activities=top.map(s=>({id:s.id,...THEMES[s.id].activities[0]}));
+  if(top.length){
+    const second=top[0].id;
+    activities.push({id:second,...THEMES[second].activities[1]});
+  }
+  // Show two activities for the strongest interest and one each for the others,
+  // keeping the strongest interest's activities first.
+  const ordered=[];
+  top.forEach((s,i)=>{
+    THEMES[s.id].activities.slice(0,i===0?2:1).forEach(a=>ordered.push({id:s.id,...a}));
+  });
+  html+='<section class="card summary-section"><h2>Things you might enjoy trying next</h2><p class="muted">Little adventures to explore, just for fun.</p><div class="activity-grid activity-four">'+
+    ordered.map(a=>'<article class="activity"><div class="from">'+esc(THEMES[a.id].name)+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.text)+'</p></article>').join("")+
+    '</div>';
+  if(top.length===3){
+    const steps=top.map(s=>MIXED_PROJECTS[s.id]);
+    html+='<div class="mixed"><p><strong>🌟 A mix-it-up mini project:</strong> Choose any topic you love. Then '+esc(steps[0])+', '+esc(steps[1])+', and '+esc(steps[2])+'. See what happens when you put your interests together!</p></div>';
+  }
+  html+='</section>';
+
+  const written=[
+    ["q32","What a lovely invention to imagine, Zofie! Your idea shows something you would like to make better in the world."],
+    ["q24","That's a wonderful question. Keep looking for clues — you might discover an answer that surprises you."],
+    ["q8","It sounds as though this activity really drew you in. It's lovely to have moments like that."],
+    ["q4","Thank you for sharing something you enjoy. Even small interests are worth making time for."],
+    ["q28","This is a thoughtful change to wish for. Noticing how things could be better is a wonderful strength."]
+  ];
+  const seen=new Set();
+  const reflections=written.filter(([id])=>{
+    if(typeof state.answers[id]!=="string" || !state.answers[id].trim())return false;
+    const key=state.answers[id].trim();
+    if(seen.has(key))return false;
+    seen.add(key);return true;
+  }).slice(0,2);
+  html+='<section class="card summary-section"><h2>In your own words</h2>';
+  if(reflections.length){
+    reflections.forEach(([id,reply])=>{
+      const q=ALL_QUESTIONS.find(q=>q.id===id);
+      html+='<div class="quote"><p class="prompt">'+esc(q.title)+'</p><blockquote>“'+esc(state.answers[id].trim())+'”</blockquote><p>'+esc(reply)+'</p></div>';
+    });
+  }else{
+    html+='<p>You can go back and write about your ideas if you\'d like to. Your own words can tell you even more about what you enjoy.</p>';
+  }
+  html+='</section>';
+
+  html+='<section class="card summary-section closing"><div class="big" aria-hidden="true">🌟</div><h2>Your curiosity is your superpower, Zofie</h2><p>You don\'t have to know today what you will do when you grow up. Keep trying new things, asking questions and making things that matter to you. Your interests can change as you grow, and that\'s wonderful. Whatever you mix together, there will always be room for your own ideas and kindness.</p></section>';
+  html+='<div class="nav no-print summary-nav"><button class="btn" data-action="review">← Review my answers</button><div class="actions"><button class="btn primary" data-action="print">🖨️ Print / save as PDF</button><button class="btn" data-action="reset">Start again</button></div></div>';
+  return html;
+}
+
+function render(focus=true){
+  if(state.view==="intro") main.innerHTML=introHTML();
+  else if(state.view==="questions") main.innerHTML=sectionHTML();
+  else main.innerHTML=summaryHTML();
+  document.getElementById("footerReset").hidden=!(state.started||hasAnswers());
+  updateSaveStatus();
+  if(focus){
+    window.scrollTo(0,0);
+    const heading=document.getElementById("pageTitle") || main.querySelector("h1");
+    if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
+  }
+}
+function go(view,section=state.section){
+  state.view=view;
+  state.section=section;
+  state.lastView=view==="intro"?state.lastView:view;
+  save();
+  render(true);
+}
+function advance(){
+  if(state.section<SECTIONS.length-1) go("questions",state.section+1);
+  else go("summary");
+}
+function next(){
+  const missing=SECTIONS[state.section].questions.filter(q=>q.type!=="text" && completion(q)<1);
+  if(missing.length){
+    document.querySelectorAll(".question.missing").forEach(el=>el.classList.remove("missing"));
+    missing.forEach(q=>document.getElementById("card-"+q.id).classList.add("missing"));
+    const box=document.getElementById("warning");
+    box.innerHTML='<div class="warning" id="warningBox" tabindex="-1"><p><strong>'+ (missing.length===1?"One question is":missing.length+" questions are")+' still waiting for an answer.</strong> You can answer '+(missing.length===1?"it":"them")+' now, or carry on and come back later.</p><div class="actions"><button class="btn small" data-action="first-missing">Show me the question</button><button class="btn small" data-action="skip">Carry on for now</button></div></div>';
+    document.getElementById("warningBox").focus();
+    return;
+  }
+  advance();
+}
+
+function setGrouped(q,i,value){
+  if(!Array.isArray(state.answers[q.id])) state.answers[q.id]=q.items.map(()=>null);
+  state.answers[q.id][i]=value;
+}
+function updateSlider(q,i){
+  const x=state.answers[q.id][i];
+  const id=q.id+"-"+i;
+  const range=document.querySelector('input[type=range][data-q="'+q.id+'"][data-item="'+i+'"]');
+  range.value=String(x);
+  range.setAttribute("aria-valuetext",sliderText(q.items[i],x));
+  document.getElementById("state-"+id).textContent=sliderText(q.items[i],x);
+  document.querySelectorAll('[data-slide="'+q.id+'"][data-item="'+i+'"]').forEach(b=>{
+    b.setAttribute("aria-pressed",String(Number(b.dataset.value)===x));
+  });
+}
+function afterAnswer(q){
+  state.started=true;
+  save();
+  updateProgress();
+  const card=document.getElementById("card-"+q.id);
+  if(card && completion(q)===1) card.classList.remove("missing");
+  const missing=SECTIONS[state.section].questions.some(q=>q.type!=="text"&&completion(q)<1);
+  if(!missing) document.getElementById("warning").innerHTML="";
+}
+
+main.addEventListener("input",event=>{
+  const el=event.target;
+  const q=ALL_QUESTIONS.find(q=>q.id===el.dataset.q);
+  if(!q) return;
+  if(q.type==="text"){
+    state.answers[q.id]=el.value.slice(0,600);
+    document.getElementById("count-"+q.id).textContent=state.answers[q.id].length+" / 600";
+  }else if(el.type==="range"){
+    const i=Number(el.dataset.item);
+    setGrouped(q,i,Number(el.value));
+    updateSlider(q,i);
+  }else return;
+  afterAnswer(q);
+});
+
+main.addEventListener("change",event=>{
+  const el=event.target;
+  const q=ALL_QUESTIONS.find(q=>q.id===el.dataset.q);
+  if(!q) return;
+  if(el.type==="radio" || el.type==="checkbox"){
+    const value=Number(el.value);
+    if(q.type==="single") state.answers[q.id]=value;
+    else if(q.type==="multi"){
+      const current=[...(state.answers[q.id]||[])];
+      if(el.checked){
+        if(current.length>=q.max){
+          el.checked=false;
+          document.getElementById("count-"+q.id).textContent="You've chosen "+q.max+". Untick one to choose a different answer.";
+          return;
+        }
+        current.push(value);
+      }else{
+        const idx=current.indexOf(value);
+        if(idx>=0) current.splice(idx,1);
+      }
+      state.answers[q.id]=current;
+      document.getElementById("count-"+q.id).textContent=current.length+" of "+q.max+" chosen";
+    }else setGrouped(q,Number(el.dataset.item),value);
+    afterAnswer(q);
+  }
+});
+
+// A slider starts in the middle but is not recorded until Zofie chooses.
+// Clicking or releasing the slider records its current position as well.
+main.addEventListener("pointerup",event=>{
+  const el=event.target;
+  if(el.type!=="range") return;
+  const q=ALL_QUESTIONS.find(q=>q.id===el.dataset.q);
+  if(!q)return;
+  const i=Number(el.dataset.item);
+  setGrouped(q,i,Number(el.value));
+  updateSlider(q,i);
+  afterAnswer(q);
+});
+
+const dialog=document.getElementById("resetDialog");
+document.addEventListener("click",event=>{
+  const tick=event.target.closest("[data-slide]");
+  if(tick){
+    const q=ALL_QUESTIONS.find(q=>q.id===tick.dataset.slide);
+    const i=Number(tick.dataset.item);
+    setGrouped(q,i,Number(tick.dataset.value));
+    updateSlider(q,i);
+    afterAnswer(q);
+    return;
+  }
+  const button=event.target.closest("[data-action]");
+  if(!button)return;
+  switch(button.dataset.action){
+    case "start": state.started=true;go("questions",0);break;
+    case "resume":
+      if(state.lastView==="summary")go("summary");
+      else go("questions",state.section);
+      break;
+    case "back":
+      if(state.section>0)go("questions",state.section-1);
+      else{
+        const last=state.lastView;
+        go("intro");
+        state.lastView=last||"questions";
+        save();
+      }
+      break;
+    case "next":next();break;
+    case "skip":advance();break;
+    case "first-missing":{
+      const card=document.querySelector(".question.missing");
+      if(card){
+        const input=card.querySelector("input,textarea,button");
+        card.scrollIntoView({block:"center"});
+        if(input)input.focus({preventScroll:true});
+      }
+      break;
+    }
+    case "review":go("questions",SECTIONS.length-1);break;
+    case "review-start":state.started=true;go("questions",0);break;
+    case "print":window.print();break;
+    case "reset":dialog.showModal();break;
+    case "cancel-reset":dialog.close();break;
+    case "confirm-reset":
+      dialog.close();
+      try{localStorage.removeItem(STORAGE_KEY);}catch(err){}
+      state=freshState();
+      updateSaveStatus();
+      render(true);
+      break;
+  }
+});
+
+load();
+render(false);
+
+})();
+</script>
+</body>
+</html>
