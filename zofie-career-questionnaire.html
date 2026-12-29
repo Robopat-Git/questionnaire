@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="description" content="A friendly questionnaire to help Zofie discover her interests and how they could come together in the future.">
 <meta name="color-scheme" content="light">
 <title>Zofie's Questionnaire for Career</title>
@@ -237,6 +237,31 @@ dialog .actions{justify-content:flex-end}
  .summary-details{display:none}
 }
 
+/* Record-keeping panel on the summary */
+.save-record{background:linear-gradient(135deg,#ffffff,#f3f0ff);border-color:#d9d2f5}
+.save-record-head{display:flex;gap:14px;align-items:flex-start}
+.save-record-icon{font-size:34px;line-height:1.1;flex:none}
+.save-record-head h2{margin-bottom:6px}
+.save-record-head p{margin-bottom:0}
+.save-record-meta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;margin:18px 0}
+.name-field{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:15px;min-width:0}
+.name-field input{border:2px solid var(--control);border-radius:12px;padding:9px 13px;min-height:46px;color:var(--ink);background:#fff;width:min(280px,100%);max-width:100%}
+.timing-line{margin:0 0 10px;overflow-wrap:anywhere}
+.timing-line strong{color:var(--ink)}
+.save-record-actions{margin-bottom:12px}
+.record-status{margin:0;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:50;background:#1f2a44;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(31,42,68,.28);max-width:calc(100% - 28px);text-align:center;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .save-record-head{gap:10px}
+ .save-record-icon{font-size:28px}
+ .save-record-meta{flex-direction:column;align-items:stretch;gap:10px}
+ .name-field input{width:100%}
+ .timing-line{margin-bottom:0}
+ .save-record-actions{flex-direction:column;align-items:stretch}
+ .save-record-actions .btn{width:100%}
+}
+@media print{.toast{display:none!important}}
+
 .activity-four{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:600px){.activity-four{grid-template-columns:1fr}.summary-nav{flex-direction:column}.summary-nav>.btn,.summary-nav .actions .btn{width:100%}.summary-nav .actions{width:100%;flex-direction:column}}
 @media print{.activity-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -250,6 +275,7 @@ dialog .actions{justify-content:flex-end}
 <main id="main" class="wrap"></main>
 <footer class="wrap"><div class="footer-inner"><p>Made for Zofie · Your interests are yours to explore.</p><button class="btn small" id="footerReset" data-action="reset" hidden>Start again</button></div></footer>
 <dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetDesc"><h2 id="resetTitle">Start again, Zofie?</h2><p id="resetDesc">This will clear all your answers on this device. You can't undo this.</p><div class="actions"><button class="btn primary" data-action="cancel-reset" autofocus>Keep my answers</button><button class="btn danger" data-action="confirm-reset">Clear and start again</button></div></dialog>
+<div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
 <noscript><p class="wrap">Please turn on JavaScript in your browser to use this questionnaire.</p></noscript>
 <script>
 (function(){
@@ -705,7 +731,7 @@ const THEME_IDS = Object.keys(THEMES);
 const main = document.getElementById("main");
 let storageAvailable = true;
 
-function freshState(){ return {answers:{}, view:"intro", section:0, started:false}; }
+function freshState(){ return {answers:{}, view:"intro", section:0, started:false, timing:freshTiming(), studentName:"Zofie"}; }
 let state = freshState();
 
 function esc(value){
@@ -747,6 +773,10 @@ function load(){
     state.section = Number.isInteger(parsed.section) ? Math.max(0,Math.min(SECTIONS.length-1,parsed.section)) : 0;
     state.lastView = parsed.view === "summary" || parsed.lastView === "summary" ? "summary" :
       (parsed.view === "questions" || parsed.lastView === "questions" ? "questions" : "intro");
+    state.timing = cleanTiming(parsed.timing);
+    if(typeof parsed.studentName === "string" && parsed.studentName.trim()) state.studentName = parsed.studentName.slice(0,60);
+    // Answers saved by an earlier version of the page have no start time.
+    if(!state.timing.startedAt && (state.started || hasAnswers())) state.timing.startedAt = isoWithOffset(new Date());
   }catch(err){
     try{ localStorage.setItem(STORAGE_KEY+"-check","1"); localStorage.removeItem(STORAGE_KEY+"-check"); }
     catch(e){ storageAvailable = false; }
@@ -994,7 +1024,7 @@ function summaryHTML(){
   const scores=calculateScores();
   const positive=scores.filter(s=>s.raw>0);
   if(!positive.length){
-    return '<section class="card"><h1 id="pageTitle" tabindex="-1">Let\'s find a few clues first, Zofie</h1><p>There aren\'t enough answers yet to draw your interest map. Go back and try a few questions — there are no wrong answers!</p><div class="actions"><button class="btn primary" data-action="review-start">Go to the questions</button></div></section>';
+    return '<section class="card"><h1 id="pageTitle" tabindex="-1">Let\'s find a few clues first, Zofie</h1><p>There aren\'t enough answers yet to draw your interest map. Go back and try a few questions — there are no wrong answers!</p><div class="actions"><button class="btn primary" data-action="review-start">Go to the questions</button></div></section>'+saveRecordHTML();
   }
   const top=positive.slice(0,3);
   const date=new Date().toLocaleDateString("en-SG",{day:"numeric",month:"long",year:"numeric"});
@@ -1077,6 +1107,7 @@ function summaryHTML(){
   html+='</section>';
 
   html+='<section class="card summary-section closing"><div class="big" aria-hidden="true">🌟</div><h2>Your curiosity is your superpower, Zofie</h2><p>You don\'t have to know today what you will do when you grow up. Keep trying new things, asking questions and making things that matter to you. Your interests can change as you grow, and that\'s wonderful. Whatever you mix together, there will always be room for your own ideas and kindness.</p></section>';
+  html+=saveRecordHTML();
   html+='<div class="nav no-print summary-nav"><button class="btn" data-action="review">← Review my answers</button><div class="actions"><button class="btn primary" data-action="print">🖨️ Print / save as PDF</button><button class="btn" data-action="reset">Start again</button></div></div>';
   return html;
 }
@@ -1085,6 +1116,12 @@ function render(focus=true){
   if(state.view==="intro") main.innerHTML=introHTML();
   else if(state.view==="questions") main.innerHTML=sectionHTML();
   else main.innerHTML=summaryHTML();
+  if(state.view==="summary"){
+    if(!state.timing.startedAt) markStarted();
+    state.timing.completedAt=isoWithOffset(new Date());
+    save();
+  }
+  syncActiveClock();
   document.getElementById("footerReset").hidden=!(state.started||hasAnswers());
   updateSaveStatus();
   if(focus){
@@ -1134,6 +1171,8 @@ function updateSlider(q,i){
 }
 function afterAnswer(q){
   state.started=true;
+  markStarted();
+  syncActiveClock();
   save();
   updateProgress();
   const card=document.getElementById("card-"+q.id);
@@ -1144,6 +1183,11 @@ function afterAnswer(q){
 
 main.addEventListener("input",event=>{
   const el=event.target;
+  if(el.id==="studentName"){
+    state.studentName=el.value.slice(0,60);
+    save();
+    return;
+  }
   const q=ALL_QUESTIONS.find(q=>q.id===el.dataset.q);
   if(!q) return;
   if(q.type==="text"){
@@ -1211,8 +1255,9 @@ document.addEventListener("click",event=>{
   const button=event.target.closest("[data-action]");
   if(!button)return;
   switch(button.dataset.action){
-    case "start": state.started=true;go("questions",0);break;
+    case "start": state.started=true;markStarted();go("questions",0);break;
     case "resume":
+      markStarted();
       if(state.lastView==="summary")go("summary");
       else go("questions",state.section);
       break;
@@ -1237,19 +1282,419 @@ document.addEventListener("click",event=>{
       break;
     }
     case "review":go("questions",SECTIONS.length-1);break;
-    case "review-start":state.started=true;go("questions",0);break;
+    case "review-start":state.started=true;markStarted();go("questions",0);break;
     case "print":window.print();break;
+    case "save-answers":downloadRecord();break;
+    case "copy-answers":copyRecord();break;
     case "reset":dialog.showModal();break;
     case "cancel-reset":dialog.close();break;
     case "confirm-reset":
       dialog.close();
       try{localStorage.removeItem(STORAGE_KEY);}catch(err){}
       state=freshState();
+      activeSince=null;
+      activeSectionTitle=null;
       updateSaveStatus();
       render(true);
       break;
   }
 });
+
+/* ============================================================
+   Record keeping: timing, device info and the saved answers file
+   ============================================================ */
+const PAGE_VERSION = "1.1";
+const DEFAULT_NAME = "Zofie";
+const SECTION_TITLES = SECTIONS.map(s => s.title);
+const SECTION_OF = {};
+SECTIONS.forEach(s => s.questions.forEach(q => { SECTION_OF[q.id] = s.title; }));
+
+function pad2(n){ return String(n).padStart(2,"0"); }
+
+/* Local date and time in ISO 8601 form, including the timezone offset,
+   e.g. 2026-12-29T11:45:03+08:00 */
+function isoWithOffset(date){
+  const d = date || new Date();
+  const off = -d.getTimezoneOffset();
+  const sign = off >= 0 ? "+" : "-";
+  const abs = Math.abs(off);
+  return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+"T"+
+    pad2(d.getHours())+":"+pad2(d.getMinutes())+":"+pad2(d.getSeconds())+
+    sign+pad2(Math.floor(abs/60))+":"+pad2(abs%60);
+}
+function utcOffsetText(date){
+  const off = -(date || new Date()).getTimezoneOffset();
+  const abs = Math.abs(off);
+  return (off >= 0 ? "+" : "-")+pad2(Math.floor(abs/60))+":"+pad2(abs%60);
+}
+function fileStamp(d){
+  return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+"_"+pad2(d.getHours())+pad2(d.getMinutes());
+}
+function humanTime(seconds){
+  const s = Math.max(0,Math.round(seconds));
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  if(h) return h+" h "+m+" min "+sec+" s";
+  if(m) return m+" min "+sec+" s";
+  return sec+" s";
+}
+function validISO(value){
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) && !isNaN(Date.parse(value));
+}
+
+function freshTiming(){
+  return {startedAt:null, completedAt:null, activeMs:0, sectionActiveMs:Object.fromEntries(SECTIONS.map(s => [s.title,0]))};
+}
+function cleanTiming(raw){
+  const t = freshTiming();
+  if(!raw || typeof raw !== "object") return t;
+  if(validISO(raw.startedAt)) t.startedAt = raw.startedAt;
+  if(validISO(raw.completedAt)) t.completedAt = raw.completedAt;
+  if(Number.isFinite(raw.activeMs) && raw.activeMs >= 0) t.activeMs = raw.activeMs;
+  if(raw.sectionActiveMs && typeof raw.sectionActiveMs === "object"){
+    for(const title of SECTION_TITLES){
+      const ms = raw.sectionActiveMs[title];
+      if(Number.isFinite(ms) && ms >= 0) t.sectionActiveMs[title] = ms;
+    }
+  }
+  return t;
+}
+
+/* Active time = time the page is visible while she is answering.
+   The running segment is measured with a monotonic clock; only the
+   accumulated totals are saved, so time spent away (tab hidden,
+   page closed, device asleep) is never counted. */
+let activeSince = null;
+let activeSectionTitle = null;
+
+function isAnswering(){
+  return Boolean(state.timing.startedAt) && state.view === "questions" && document.visibilityState === "visible";
+}
+function flushActive(){
+  if(activeSince === null) return;
+  const now = performance.now();
+  const delta = Math.max(0, now - activeSince);
+  activeSince = now;
+  state.timing.activeMs += delta;
+  if(activeSectionTitle) state.timing.sectionActiveMs[activeSectionTitle] = (state.timing.sectionActiveMs[activeSectionTitle] || 0) + delta;
+}
+function syncActiveClock(){
+  flushActive();
+  if(isAnswering()){
+    activeSince = performance.now();
+    activeSectionTitle = SECTIONS[state.section].title;
+  }else{
+    activeSince = null;
+    activeSectionTitle = null;
+  }
+}
+function markStarted(){
+  if(!state.timing.startedAt) state.timing.startedAt = isoWithOffset(new Date());
+}
+
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "hidden"){
+    flushActive();
+    activeSince = null;
+    save();
+  }else{
+    syncActiveClock();
+  }
+});
+window.addEventListener("pagehide", () => { flushActive(); activeSince = null; save(); });
+window.addEventListener("pageshow", () => { syncActiveClock(); });
+setInterval(() => {
+  if(activeSince !== null){ flushActive(); save(); }
+}, 5000);
+
+/* ---------- Device information (read in the browser only) ---------- */
+function parseBrowser(ua){
+  let m;
+  if((m = ua.match(/Edg(?:e|A|iOS)?\/([\d.]+)/))) return {name:"Microsoft Edge", version:m[1]};
+  if((m = ua.match(/OPR\/([\d.]+)/)) || (m = ua.match(/Opera\/([\d.]+)/))) return {name:"Opera", version:m[1]};
+  if((m = ua.match(/SamsungBrowser\/([\d.]+)/))) return {name:"Samsung Internet", version:m[1]};
+  if((m = ua.match(/(?:Firefox|FxiOS)\/([\d.]+)/))) return {name:"Firefox", version:m[1]};
+  if((m = ua.match(/(?:Chrome|CriOS)\/([\d.]+)/))) return {name:"Chrome", version:m[1]};
+  if(/Safari\//.test(ua) && (m = ua.match(/Version\/([\d.]+)/))) return {name:"Safari", version:m[1]};
+  return {name:"Unknown browser", version:""};
+}
+function parseOS(ua){
+  let m;
+  const dots = v => v.replace(/_/g,".");
+  if((m = ua.match(/Windows NT ([\d.]+)/))){
+    const names = {"10.0":"10 or 11","6.3":"8.1","6.2":"8","6.1":"7"};
+    return {name:"Windows", version:names[m[1]] || m[1]};
+  }
+  if((m = ua.match(/Android ([\d.]+)/))) return {name:"Android", version:m[1]};
+  if(/iPhone|iPod/.test(ua) && (m = ua.match(/OS ([\d_]+)/))) return {name:"iOS", version:dots(m[1])};
+  if(/iPad/.test(ua) && (m = ua.match(/OS ([\d_]+)/))) return {name:"iPadOS", version:dots(m[1])};
+  if((m = ua.match(/Mac OS X ([\d_.]+)/))){
+    if(/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return {name:"iPadOS", version:dots(m[1])};
+    return {name:"macOS", version:dots(m[1])};
+  }
+  if(/CrOS/.test(ua)) return {name:"ChromeOS", version:(ua.match(/CrOS \S+ ([\d.]+)/) || [])[1] || ""};
+  if(/Linux/.test(ua)) return {name:"Linux", version:""};
+  return {name:"Unknown OS", version:""};
+}
+function detectDeviceType(ua){
+  const touch = navigator.maxTouchPoints || 0;
+  if(/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return "tablet";
+  if(/Macintosh/i.test(ua) && touch > 1) return "tablet";
+  if(/Mobi|iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua)) return "phone";
+  if(navigator.userAgentData && navigator.userAgentData.mobile) return "phone";
+  return "laptop-desktop";
+}
+function collectDevice(){
+  const ua = navigator.userAgent || "";
+  const browser = parseBrowser(ua);
+  const os = parseOS(ua);
+  const deviceType = detectDeviceType(ua);
+  let uad = null;
+  try{
+    if(navigator.userAgentData){
+      uad = {
+        brands: (navigator.userAgentData.brands || []).map(b => ({brand:String(b.brand), version:String(b.version)})),
+        platform: navigator.userAgentData.platform || null,
+        mobile: Boolean(navigator.userAgentData.mobile)
+      };
+    }
+  }catch(err){ uad = null; }
+  let timeZone = null;
+  try{ timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || null; }catch(err){}
+  let colorScheme = "no-preference";
+  try{
+    if(window.matchMedia("(prefers-color-scheme: dark)").matches) colorScheme = "dark";
+    else if(window.matchMedia("(prefers-color-scheme: light)").matches) colorScheme = "light";
+  }catch(err){}
+  const touchPoints = navigator.maxTouchPoints || 0;
+  const osText = os.name + (os.version ? " "+os.version : "");
+  return {
+    userAgent: ua,
+    summary: (browser.name + (browser.version ? " "+browser.version : "")) + " on " + osText + " (" + deviceType + ")",
+    browser,
+    os,
+    deviceType,
+    userAgentData: uad,
+    language: navigator.language || null,
+    languages: Array.isArray(navigator.languages) ? [...navigator.languages] : (navigator.language ? [navigator.language] : []),
+    timeZone,
+    utcOffset: utcOffsetText(),
+    screen: {width: screen.width, height: screen.height, availWidth: screen.availWidth, availHeight: screen.availHeight},
+    viewport: {width: window.innerWidth, height: window.innerHeight},
+    devicePixelRatio: window.devicePixelRatio || 1,
+    maxTouchPoints: touchPoints,
+    touchSupport: touchPoints > 0 || "ontouchstart" in window,
+    colorScheme,
+    online: navigator.onLine
+  };
+}
+
+/* ---------- Answers with human-readable labels ---------- */
+function answerRecord(q){
+  const v = state.answers[q.id];
+  const rec = {id:q.id, section:SECTION_OF[q.id], question:q.title, type:q.type, answer:null, answerLabel:null};
+  if(q.type === "single"){
+    if(Number.isInteger(v)){ rec.answer = v; rec.answerLabel = q.options[v].t; }
+  }else if(q.type === "multi"){
+    if(Array.isArray(v) && v.length){
+      const chosen = [...v].sort((a,b) => a-b);
+      rec.answer = chosen;
+      rec.answerLabel = chosen.map(i => q.options[i].t);
+    }
+  }else if(q.type === "text"){
+    if(typeof v === "string" && v.trim()){ rec.answer = v.trim(); rec.answerLabel = v.trim(); }
+  }else if(isGrouped(q)){
+    const arr = Array.isArray(v) ? v : [];
+    const answered = i => arr[i] !== null && arr[i] !== undefined;
+    if(q.items.some((_,i) => answered(i))){
+      rec.answer = q.items.map((_,i) => answered(i) ? arr[i] : null);
+      rec.answerLabel = q.items.map((item,i) => {
+        if(!answered(i)) return null;
+        const x = arr[i];
+        if(q.type === "emoji"){
+          const scale = q.scale === "curious" ? CURIOUS_SCALE : ENJOY_SCALE;
+          return {item:item.t, value:x, emoji:scale[x][0], label:scale[x][1]};
+        }
+        if(q.type === "either"){
+          const pair = "Pair "+(i+1)+": "+item.a.t+" / "+item.b.t;
+          return {item:pair, value:x, label:x === 0 ? item.a.t : item.b.t};
+        }
+        return {item:item.t, value:x, left:item.left, right:item.right, label:sliderText(item,x)+" (position "+x+" of 0–4; 0 = "+item.left+", 4 = "+item.right+")"};
+      });
+    }
+  }
+  return rec;
+}
+
+function round2(n){ return Math.round(n*100)/100; }
+
+function currentName(){
+  const el = document.getElementById("studentName");
+  const name = el ? el.value : state.studentName;
+  return (typeof name === "string" && name.trim()) ? name.trim().slice(0,60) : DEFAULT_NAME;
+}
+
+function buildRecord(){
+  flushActive();
+  const now = new Date();
+  const scores = calculateScores();
+  const positive = scores.filter(s => s.raw > 0);
+  const top = positive.slice(0,3);
+
+  const started = state.timing.startedAt ? Date.parse(state.timing.startedAt) : null;
+  const completed = state.timing.completedAt ? Date.parse(state.timing.completedAt) : now.getTime();
+  const elapsedSeconds = started === null ? 0 : Math.max(0, Math.round((completed - started)/1000));
+  let activeSeconds = Math.round(state.timing.activeMs/1000);
+  activeSeconds = Math.min(activeSeconds, elapsedSeconds);
+
+  const themeScores = {}, themePercentages = {};
+  THEME_IDS.forEach(id => {
+    const s = scores.find(x => x.id === id);
+    themeScores[THEMES[id].name] = round2(s.raw);
+    themePercentages[THEMES[id].name] = s.percent;
+  });
+
+  const insights = [];
+  const pairs = [];
+  if(top.length >= 2) pairs.push([0,1]);
+  if(top.length >= 3) pairs.push([0,2],[1,2]);
+  pairs.forEach(([i,j]) => {
+    const a = top[i].id, b = top[j].id;
+    insights.push({themes:[THEMES[a].name, THEMES[b].name], insight:pairInsight(a,b)});
+  });
+
+  const ordered = [];
+  top.forEach((s,i) => {
+    THEMES[s.id].activities.slice(0,i === 0 ? 2 : 1).forEach(a => ordered.push({theme:THEMES[s.id].name, title:a.title, text:a.text}));
+  });
+  let mixed = null;
+  if(top.length === 3){
+    const steps = top.map(s => MIXED_PROJECTS[s.id]);
+    mixed = "Choose any topic you love. Then "+steps[0]+", "+steps[1]+", and "+steps[2]+". See what happens when you put your interests together!";
+  }
+
+  const answers = [];
+  SECTIONS.forEach(s => s.questions.forEach(q => answers.push(answerRecord(q))));
+
+  return {
+    schema: "zofie-career-questionnaire/v1",
+    questionnaire: {title:"Zofie's Questionnaire for Career", version:PAGE_VERSION, url:location.href},
+    student: {name: currentName()},
+    submittedAt: isoWithOffset(now),
+    timing: {
+      startedAt: state.timing.startedAt,
+      completedAt: state.timing.completedAt,
+      elapsedSeconds,
+      elapsedHuman: humanTime(elapsedSeconds),
+      activeSeconds,
+      activeHuman: humanTime(activeSeconds),
+      perSectionActiveSeconds: Object.fromEntries(SECTION_TITLES.map(t => [t, Math.round((state.timing.sectionActiveMs[t] || 0)/1000)]))
+    },
+    device: collectDevice(),
+    answers,
+    results: {
+      themeScores,
+      themePercentages,
+      topThemes: top.map(s => ({theme:THEMES[s.id].name, score:round2(s.raw), percent:s.percent})),
+      combinationInsight: insights.length ? insights[0].insight : null,
+      combinationInsights: insights,
+      suggestedActivities: ordered,
+      mixedProject: mixed,
+      questionsAnswered: answeredCount(),
+      questionsTotal: ALL_QUESTIONS.length
+    }
+  };
+}
+
+function recordText(){ return JSON.stringify(buildRecord(), null, 2); }
+
+function downloadRecord(){
+  const text = recordText();
+  const filename = "zofie-career-questionnaire_"+fileStamp(new Date())+".json";
+  try{
+    const blob = new Blob([text], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    showToast("✅ Your answers file is saved: "+filename);
+    setRecordStatus("Saved as "+filename+". Ask Dad to upload it to your tutor.");
+  }catch(err){
+    showToast("Sorry, the file couldn't be saved. Try “Copy answers” instead.");
+  }
+}
+
+function fallbackCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly","");
+  ta.setAttribute("aria-hidden","true");
+  ta.style.position = "fixed";
+  ta.style.top = "0";
+  ta.style.left = "-9999px";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  const previous = document.activeElement;
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try{ ok = document.execCommand("copy"); }catch(err){ ok = false; }
+  ta.remove();
+  if(previous && previous.focus) previous.focus({preventScroll:true});
+  return ok;
+}
+async function copyRecord(){
+  const text = recordText();
+  let ok = false;
+  if(navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext){
+    try{ await navigator.clipboard.writeText(text); ok = true; }catch(err){ ok = false; }
+  }
+  if(!ok) ok = fallbackCopy(text);
+  if(ok){
+    showToast("📋 Your answers are copied!");
+    setRecordStatus("Copied! Ask Dad to paste them somewhere safe for your tutor.");
+  }else{
+    showToast("Sorry, copying didn't work. Please use “Save my answers” instead.");
+  }
+}
+
+let toastTimer = null;
+function showToast(message){
+  const el = document.getElementById("toast");
+  if(!el) return;
+  el.textContent = message;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 4000);
+}
+function setRecordStatus(message){
+  const el = document.getElementById("recordStatus");
+  if(el) el.textContent = message;
+}
+
+function saveRecordHTML(){
+  flushActive();
+  const started = state.timing.startedAt ? Date.parse(state.timing.startedAt) : null;
+  const completed = state.timing.completedAt ? Date.parse(state.timing.completedAt) : Date.now();
+  const elapsed = started === null ? 0 : Math.max(0, Math.round((completed - started)/1000));
+  const active = Math.min(Math.round(state.timing.activeMs/1000), elapsed);
+  return '<section class="card summary-section save-record no-print" id="saveRecord" aria-labelledby="saveRecordTitle">'+
+    '<div class="save-record-head"><span class="save-record-icon" aria-hidden="true">📁</span><div><h2 id="saveRecordTitle">Keep your answers safe</h2>'+
+    '<p>Ask Dad to upload this file to your tutor so it can be kept safely in your records.</p></div></div>'+
+    '<div class="save-record-meta">'+
+    '<label class="name-field" for="studentName"><span>Your name</span><input type="text" id="studentName" maxlength="60" autocomplete="off" value="'+esc(state.studentName || DEFAULT_NAME)+'"></label>'+
+    '<p class="timing-line small-text muted"><span aria-hidden="true">⏱️</span> Time taken: <strong>'+esc(humanTime(elapsed))+'</strong> · Active answering time: <strong>'+esc(humanTime(active))+'</strong></p>'+
+    '</div>'+
+    '<div class="actions save-record-actions"><button class="btn primary lg" data-action="save-answers">💾 Save my answers for my tutor</button><button class="btn" data-action="copy-answers">📋 Copy answers</button></div>'+
+    '<p class="small-text muted record-status" id="recordStatus" role="status" aria-live="polite">The file includes your answers, your interest map, when you did the questionnaire and simple details about this device. Nothing is sent anywhere automatically.</p>'+
+    '</section>';
+}
 
 load();
 render(false);
