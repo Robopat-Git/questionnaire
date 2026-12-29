@@ -151,6 +151,10 @@ textarea::placeholder{color:#626d85;opacity:1}
 .quote .prompt{font-size:14px;color:var(--muted);margin-bottom:4px}
 .quote blockquote{margin:0 0 6px;font-weight:650;white-space:pre-wrap}
 .quote p:last-child{margin:0}
+.main-message{background:linear-gradient(135deg,#fff8e6,#fff0f6);border:2px solid #f5d27a;border-radius:20px;padding:20px 24px;margin:20px 0;box-shadow:0 6px 18px rgba(245,180,60,.15)}
+.main-message h2{font-size:1.25rem;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.main-message p{margin:0;line-height:1.65}
+@media print{.main-message{box-shadow:none;break-inside:avoid;padding:12px 14px}}
 .closing{text-align:center;background:linear-gradient(135deg,#fff0f6,#f0eaff);border-color:#e8dcf6;padding:30px}
 .closing .big{font-size:42px;margin-bottom:8px}
 details{margin-top:14px}
@@ -943,6 +947,8 @@ const HERO_ART = '<svg viewBox="0 0 340 300" role="img" aria-label="A colourful 
 
 function hasAnswers(){ return ALL_QUESTIONS.some(q => completion(q)>0); }
 
+const MAIN_MESSAGE_HTML='<section class="main-message" role="note" aria-label="An important message"><h2><span aria-hidden="true">🧭</span> Before you begin, remember this</h2><p>This questionnaire is only a guide, and it is never fully accurate. It simply shows what interests you right now and suggests some possibilities to explore. <strong>It must never limit you.</strong> Many people end up with fascinating careers in areas they once thought were their \u2018weaknesses\u2019, and many others end up doing what they have loved since they were young. Follow your heart, stay open-minded, and keep refining your path as the world changes.</p></section>';
+const MAIN_MESSAGE_SUMMARY_HTML=MAIN_MESSAGE_HTML.replace('Before you begin, remember this','Please remember');
 function introHTML(){
   const resume = state.started || hasAnswers();
   const completed = state.lastView === "summary";
@@ -953,6 +959,7 @@ function introHTML(){
     '<p>Some of the most exciting possibilities will mix different interests. Imagine loving animals <strong>and</strong> coding <strong>and</strong> drawing. You could bring them together to create something new.</p>'+
     '<div class="mix"><span class="pill">🌿 Animals</span><span class="pill">＋ 💻 Coding</span><span class="pill">＋ 🎨 Drawing</span><span class="pill">＝ ✨ Your own mix</span></div>'+
     '</div><div class="hero-art">'+HERO_ART+'</div></section>'+
+    MAIN_MESSAGE_HTML+
     '<div class="intro-grid">'+
     '<div class="card"><span class="info-icon" aria-hidden="true">💛</span><h3>Be yourself</h3><p>There are no right or wrong answers. Choose whatever feels most like you today.</p></div>'+
     '<div class="card"><span class="info-icon" aria-hidden="true">⏱️</span><h3>Take your time</h3><p>It takes about 10–15 minutes. There are '+ALL_QUESTIONS.length+' questions in '+SECTIONS.length+' short sections.</p></div>'+
@@ -1107,6 +1114,7 @@ function summaryHTML(){
   html+='</section>';
 
   html+='<section class="card summary-section closing"><div class="big" aria-hidden="true">🌟</div><h2>Your curiosity is your superpower, Zofie</h2><p>You don\'t have to know today what you will do when you grow up. Keep trying new things, asking questions and making things that matter to you. Your interests can change as you grow, and that\'s wonderful. Whatever you mix together, there will always be room for your own ideas and kindness.</p></section>';
+  html+=MAIN_MESSAGE_SUMMARY_HTML;
   html+=saveRecordHTML();
   html+='<div class="nav no-print summary-nav"><button class="btn" data-action="review">← Review my answers</button><div class="actions"><button class="btn primary" data-action="print">🖨️ Print / save as PDF</button><button class="btn" data-action="reset">Start again</button></div></div>';
   return html;
@@ -1303,7 +1311,7 @@ document.addEventListener("click",event=>{
 /* ============================================================
    Record keeping: timing, device info and the saved answers file
    ============================================================ */
-const PAGE_VERSION = "1.1";
+const PAGE_VERSION = "1.2";
 const DEFAULT_NAME = "Zofie";
 const SECTION_TITLES = SECTIONS.map(s => s.title);
 const SECTION_OF = {};
